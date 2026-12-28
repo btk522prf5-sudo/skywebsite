@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8faf9">
-<meta name="description" content="The KL Sky Clinic offers doctor-led health screening, lifestyle medicine and personalised consultations in Kuala Lumpur.">
-<title>The KL Sky Clinic — Health Screening &amp; Lifestyle Medicine</title>
+<meta name="description" content="The KL Sky Clinic offers doctor-led functional consultations, health screening and lifestyle medicine in Kuala Lumpur.">
+<title>The KL Sky Clinic — Functional Consultation &amp; Lifestyle Medicine</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -16,17 +16,29 @@
     <a class="brand" href="#home" aria-label="The KL Sky Clinic home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span class="brand-text"><span>THE KL</span><strong>SKY CLINIC<span>.</span></strong></span></a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
     <nav id="primary-nav" aria-label="Main navigation">
-      <a href="#screening">Health screening</a><a href="#care">Services</a><a href="#doctors">Our doctors</a><a href="#approach">Our approach</a>
+      <a href="#functional-consultation">Functional consultation</a><a href="#screening">Health screening</a><a href="#care">Services</a><a href="#doctors">Our doctors</a><a href="#approach">Our approach</a>
     </nav>
     <button class="button primary header-book" data-book>Book appointment <span aria-hidden="true">↗</span></button>
   </div>
 </header>
 <main id="main">
-<section class="flagship" id="home">
+<section class="consultation-hero" id="home" aria-labelledby="functional-title">
+  <div class="consultation-copy" id="functional-consultation">
+    <h1 id="functional-title">Functional<br>Consultation<span>.</span></h1>
+    <p class="consultation-tagline">A deeper understanding of your health.</p>
+    <p>Explore your health history, lifestyle and concerns with a doctor, and build a personalised plan for your next steps.</p>
+    <div class="showcase-actions"><button class="button primary" data-book data-topic="Functional consultation">Book consultation <span aria-hidden="true">↗</span></button><button class="button text-btn" data-service="Functional consultation">Learn more <span aria-hidden="true">→</span></button></div>
+  </div>
+  <div class="consultation-visual">
+    <img src="assets/hero.webp" alt="Illustrative consultation between a medical professional and a patient" decoding="async" fetchpriority="high" width="1500" height="1000">
+    <span class="illustrative-note">Illustrative image</span>
+  </div>
+</section>
+<section class="flagship" aria-label="Health screening">
   <div class="flagship-panel" id="screening">
-    <img class="flagship-photo" src="assets/screening-modern.webp" alt="Illustrative laboratory specimen vial and precision medical equipment" decoding="async" fetchpriority="high" width="1500" height="1000">
+    <img class="flagship-photo" src="assets/screening-modern.webp" alt="Illustrative laboratory specimen vial and precision medical equipment" decoding="async" loading="lazy" width="1500" height="1000">
     <div class="flagship-content">
-      <h1>Health<br>Screening<span>.</span></h1>
+      <h2>Health<br>Screening<span>.</span></h2>
       <p class="flagship-subtitle">Know your health. Know what’s next.</p>
       <p>Doctor-led assessments to help you understand your health and plan your next steps.</p>
       <div class="showcase-actions"><button class="button light" data-book data-topic="Health screening">Book screening <span aria-hidden="true">↗</span></button><a class="button outline-light" href="#screening-packages">Explore packages <span aria-hidden="true">↓</span></a></div>
@@ -88,7 +100,7 @@
 </main>
 <footer><div class="footer-main"><a class="brand footer-brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span class="brand-text"><span>THE KL</span><strong>SKY CLINIC<span>.</span></strong></span></a><nav aria-label="Footer navigation"><a href="#care">Our care</a><a href="#screening">Screening</a><a href="#doctors">Doctors</a><a href="#visit">Contact</a></nav><a href="https://linktr.ee/theklskyclinic" target="_blank" rel="noopener noreferrer">Official social channels ↗</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> The KL Sky Clinic.</span><div><a href="https://skyclinic.com.my/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy policy</a><a href="https://skyclinic.com.my/terms-of-service/" target="_blank" rel="noopener noreferrer">Terms of service</a></div><span>Information is not a substitute for medical advice.</span></div></footer>
 <button class="floating-book" data-book aria-label="Request appointment via WhatsApp"><span aria-hidden="true">◌</span> Ask us</button>
-<dialog id="booking-dialog" aria-labelledby="booking-title"><div class="dialog-inner"><button class="close" data-close aria-label="Close booking">×</button><span class="eyebrow"><span class="dot"></span> Appointment enquiry</span><h2 id="booking-title">Let’s talk<br><em>about your health.</em></h2><p>Choose what you’d like to discuss. Continue on WhatsApp to request an appointment with our team.</p><form id="booking-form"><label for="topic">I am interested in</label><select id="topic" name="topic"><option>General consultation</option><option>Health screening</option><option>Sky 2 health screening</option><option>Hormone Panel</option><option>Iron Panel</option><option>Men’s health</option><option>Women’s health</option><option>Metabolic & heart health</option><option>Gut health</option><option>Healthy ageing</option><option>Consultation with Dr Roland Victor</option><option>Consultation with Dr Shashi Kumar</option><option>Consultation with Dr Iswaran Ampalakan</option></select><label for="doctor">Preferred doctor (optional)</label><select id="doctor" name="doctor"><option>No preference</option><option>Dr Roland Victor</option><option>Dr Shashi Kumar</option><option>Dr Iswaran Ampalakan</option></select><button class="button primary form-submit" type="submit">Continue to WhatsApp <span>↗</span></button><small>Nothing is submitted on this website. WhatsApp opens with a draft message; you choose whether to send it. Please avoid including sensitive health information in your first enquiry.</small></form></div></dialog>
+<dialog id="booking-dialog" aria-labelledby="booking-title"><div class="dialog-inner"><button class="close" data-close aria-label="Close booking">×</button><span class="eyebrow"><span class="dot"></span> Appointment enquiry</span><h2 id="booking-title">Let’s talk<br><em>about your health.</em></h2><p>Choose what you’d like to discuss. Continue on WhatsApp to request an appointment with our team.</p><form id="booking-form"><label for="topic">I am interested in</label><select id="topic" name="topic"><option>General consultation</option><option>Functional consultation</option><option>Health screening</option><option>Sky 2 health screening</option><option>Hormone Panel</option><option>Iron Panel</option><option>Men’s health</option><option>Women’s health</option><option>Metabolic & heart health</option><option>Gut health</option><option>Healthy ageing</option><option>Consultation with Dr Roland Victor</option><option>Consultation with Dr Shashi Kumar</option><option>Consultation with Dr Iswaran Ampalakan</option></select><label for="doctor">Preferred doctor (optional)</label><select id="doctor" name="doctor"><option>No preference</option><option>Dr Roland Victor</option><option>Dr Shashi Kumar</option><option>Dr Iswaran Ampalakan</option></select><button class="button primary form-submit" type="submit">Continue to WhatsApp <span>↗</span></button><small>Nothing is submitted on this website. WhatsApp opens with a draft message; you choose whether to send it. Please avoid including sensitive health information in your first enquiry.</small></form></div></dialog>
 <dialog id="service-dialog" aria-labelledby="service-title"><div class="dialog-inner"><button class="close" data-close aria-label="Close service information">×</button><span class="eyebrow"><span class="dot"></span> Our care</span><h2 id="service-title"></h2><p id="service-description"></p><p class="dialog-disclaimer">Your doctor can advise which assessment or next step is appropriate for you.</p><button class="button primary" id="service-book">Request a consultation <span>↗</span></button></div></dialog>
 <script src="app.js"></script>
 </body>

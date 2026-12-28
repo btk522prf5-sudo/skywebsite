@@ -7,6 +7,7 @@ const nav = document.querySelector('#primary-nav');
 const number = '60162823679';
 let selectedService = '';
 const serviceContent = {
+ 'Functional consultation': 'Discuss your symptoms, health history, lifestyle, nutrition and health goals with a doctor. Together, consider relevant assessments and a personalised care plan based on your needs.',
  'Men’s health': 'Discuss concerns related to hormones, energy, libido, sexual function and other aspects of men’s health in a confidential consultation.',
  'Women’s health': 'Explore concerns related to menstruation, hormonal changes, fertility and menopause, with an assessment tailored to your individual health history.',
  'Metabolic & heart health': 'Speak with a doctor about cholesterol, blood sugar, blood pressure and other factors that may affect your long-term health.',
