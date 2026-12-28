@@ -14,7 +14,7 @@ for(const file of pages){
  for(const x of html.matchAll(/data-topic="([^"]+)"/g))assert(html.includes('<option>'+x[1]+'</option>'),file+' invalid booking topic '+x[1]);
 }
 const home=readFileSync('index.html','utf8');
-assert(home.includes('data-layout="home"')&&home.includes('data-flow-hero'),'flow hero');
+assert(home.includes('data-layout="home"')&&home.includes('data-sky-hero')&&home.includes('sky.bundle.js'),'flow hero');
 assert.equal((home.match(/data-story-chapter=/g)||[]).length,3,'three assessment chapters');
 assert.equal((home.match(/data-story-image=/g)||[]).length,3,'three assessment visuals');
 assert(home.includes('story-inline-photo'),'inline photo fallback');
@@ -25,7 +25,7 @@ const require=createRequire(import.meta.url);let chromium;
 try{({chromium}=require('playwright'))}catch{console.log('Browser checks skipped: install Playwright for local testing.');process.exit(0)}
 const chromePath=process.env.CHROMIUM_PATH||chromium.executablePath();
 if(!existsSync(chromePath)){console.log('Browser checks skipped: Chromium executable not installed; set CHROMIUM_PATH or install Playwright Chromium.');process.exit(0)}
-const mimes={'.html':'text/html','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.xml':'application/xml'};
+const mimes={'.jpg':'image/jpeg','.woff2':'font/woff2','.mp4':'video/mp4','.webm':'video/webm','.html':'text/html','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.xml':'application/xml'};
 const server=createServer((req,res)=>{let path=decodeURIComponent(new URL(req.url,'http://localhost').pathname).slice(1)||'index.html';if(!extname(path))path+='.html';if(path.includes('..')||!existsSync(path)){res.writeHead(404);res.end();return}res.setHeader('Content-Type',mimes[extname(path)]||'text/plain');res.end(readFileSync(path))});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
 let browser;

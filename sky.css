@@ -1,0 +1,91 @@
+@font-face{font-family:Instrument;src:url(/assets/sky/instrument-serif-latin-400-normal.woff2)}
+@font-face{font-family:Instrument;font-style:italic;src:url(/assets/sky/instrument-serif-latin-400-italic.woff2)}
+@font-face{font-family:Manrope;src:url(/assets/sky/manrope-latin-wght-normal.woff2)}
+.flight{height:320svh}
+.sky-view{position:sticky;top:0;height:100svh;overflow:hidden;color:white;--pad:4.6vw}
+.scene,.scene>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene{background:center center/cover url(/assets/sky/covered-wide.jpg)}
+.intro{position:absolute;top:24%;transform:translateY(-50%);width:100%;text-align:center;text-shadow:0 2px 22px #17457644}
+.intro h1,.sky-care h2{font:normal min(8.5vw,14.5svh)/1 Instrument,serif;word-spacing:.04em;letter-spacing:-.033em;margin:0}
+.intro p,.controls{font-weight:650;text-transform:uppercase;letter-spacing:.19em}
+.intro p{justify-content:center;gap:1.2em;font-size:clamp(10px,.85vw,15px);margin:2.4svh 0 0}
+.intro b{width:5px;height:5px;background:#ffdea2;transform:rotate(45deg)}
+.controls{bottom:3.8svh;color:#153b57;font-size:10px}
+.location{gap:9px}
+.location svg{font-size:17px}
+.explore{flex-direction:column;gap:11px;white-space:nowrap}
+.explore svg{width:24px;height:27px;transition:transform .3s}
+.explore:hover svg{transform:translateY(5px)}
+.pause{border:1px solid #153b5766;border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
+.pause:hover{background:#fff9}
+.pause span{height:13px;border-inline:2px solid;width:8px}
+.pause.play span{border:7px solid transparent;border-left:10px solid;margin-left:10px}
+@media(max-aspect-ratio:1/1){
+.scene{background-image:url(/assets/sky/covered-mobile.jpg)}
+.intro h1{font-size:12vw}
+.intro p{font-size:1.42vw}
+.intro{top:27%}
+}
+@media(max-width:930px){
+.location{font-size:8px}
+}
+@media(max-width:640px){
+.sky-view{--pad:5vw}
+.location{display:none}
+.pause{margin-left:auto}
+.intro p{font-size:clamp(8px,1.95vw,11px);letter-spacing:.09em;gap:.7em}
+.intro b{width:3px;height:3px}
+.intro h1{font-size:min(14.1vw,14svh)}
+}
+@media(max-height:540px){
+.intro{top:28%}
+.intro p{margin-top:1vh;font-size:8px}
+.controls{bottom:1vh}
+.explore{gap:2px}
+.explore svg{height:17px}
+}
+@media(prefers-reduced-motion:reduce){
+.flight{height:100svh}
+}
+.scene canvas{visibility:hidden}
+.scene.fallback:before,.scene.fallback:after{content:'';position:absolute;pointer-events:none;opacity:var(--veil,1);animation-play-state:var(--wind,running)}
+.scene.fallback:before{inset:0;background:inherit;z-index:1;transform:translateY(var(--drop,0%));mask-image:linear-gradient(transparent 10%,#000 32%)}
+.scene.fallback:after{z-index:2;inset:27% -30% 12%;background:url(/assets/sky/mist.webp) center/100% 100% no-repeat;mix-blend-mode:screen;animation:drift 14s infinite linear;animation-play-state:var(--wind,running)}
+@keyframes drift{0%,100%{transform:translateX(-14%);filter:brightness(0)}45%{filter:brightness(.42)}99.99%{transform:translateX(17%);filter:brightness(0)}}
+.scene.fallback{overflow:hidden}
+@media(prefers-reduced-motion:reduce){
+.scene.fallback:before,.scene.fallback:after{display:none}
+.scene{background-image:url(/assets/sky/wide.jpg)}
+}
+@media(prefers-reduced-motion:reduce) and (max-aspect-ratio:1/1){
+.scene{background-image:url(/assets/sky/mobile.jpg)}
+}
+.intro p{text-shadow:0 1px 4px #092e56b8,0 0 12px #0c477a91}
+.sky-view:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 53% 12% at 50% 31%,#104b8545,transparent);opacity:var(--contrast,1)}
+.intro,.controls{z-index:1}
+@media(prefers-reduced-motion:reduce){.sky-view:before{display:none}}
+.flight{position:relative;font-family:Manrope,sans-serif;background:white}
+.sky-view svg{width:1em;height:1em}
+.sky-view .explore svg{width:24px;height:26px}
+.intro p{color:white}
+.controls{position:absolute;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between}
+.explore{position:absolute;left:50%;transform:translateX(-50%)}
+.intro p,.explore,.location{display:flex;align-items:center}
+.pause{padding:0;background:none;color:inherit}
+.sky-care{text-align:center;position:relative;padding:clamp(68px,10svh,125px) 6vw 6svh;background:linear-gradient(transparent,white 46%)}
+.sky-care h2{font-size:clamp(50px,6.7vw,112px);margin:.34em auto;color:#183c4e}
+.sky-care p:not(.overline){max-width:520px;margin:auto}
+.sky-care .actions{justify-content:center;margin-top:28px}
+body[data-layout="home"] .site-header{position:fixed;width:100%;transition:background .25s}
+body[data-layout="home"].on-sky .site-header{background:transparent;border-color:transparent}
+.on-sky .brand-logo{filter:brightness(0) invert(1)}
+.on-sky .nav-shell>.btn{background:white;color:#153b57;border-color:white}
+.on-sky .menu-toggle span{background:white}
+.on-sky .mobile-book{visibility:hidden}
+@media(min-width:961px){.on-sky .nav-shell nav a{color:white}}
+@media(max-width:640px){.controls .location{display:none}.sky-care .actions{display:grid}}
+@media(prefers-reduced-motion:no-preference){.sky-care{margin-top:-74svh}}
+@media(max-height:540px){.on-sky .nav-shell{height:48px}.on-sky .brand-logo{height:39px}}
+@media(scripting:none){.flight{height:100svh}.sky-care{margin-top:0}.scene{background-image:url(/assets/sky/wide.jpg)}.controls{display:none}}
+.btn[data-book] span{display:inline-block;width:13px;height:13px;font-size:0;background:currentColor;clip-path:polygon(16% 0,100% 0,100% 84%,89% 84%,89% 20%,9% 100%,0 91%,80% 11%,16% 11%)}
+.on-sky .nav-shell{padding-top:9px}
