@@ -17,3 +17,15 @@ dialog{max-width:min(550px,calc(100% - 28px));width:100%;border:0;border-radius:
 .page-nav{background:#f8faf8}
 #expertise{scroll-margin-top:55px}
 @media(max-width:680px){#expertise{scroll-margin-top:42px}}
+/* A dedicated lower photograph on narrow screens keeps the consultation subjects visible. */
+h1,h2,h3,h4{overflow-wrap:break-word}
+@media(max-width:680px){
+ .hero{padding-bottom:300px}
+ .hero-media{top:auto;height:330px;bottom:0}
+ .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#092022 0%,#09202288 15%,#09202200 40%)}
+ .hero-media img{object-position:65% 48%}
+ .hero-shade{display:none}
+ .hero-copy{position:relative}
+ .final-cta h2{font-size:clamp(2.25rem,10vw,3rem)}
+}
+@media(max-width:360px){.final-cta h2{font-size:2.15rem}}
