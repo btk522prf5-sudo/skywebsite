@@ -29,3 +29,148 @@ h1,h2,h3,h4{overflow-wrap:break-word}
  .final-cta h2{font-size:clamp(2.25rem,10vw,3rem)}
 }
 @media(max-width:360px){.final-cta h2{font-size:2.15rem}}
+
+/* SKY Flow: an editorial service journey, informed by cinematic web storytelling.
+   The original site remains navigable at every scroll position. */
+:root{--flow-paper:#faf9f5;--flow-forest:#102f2e;--flow-line:#dedfd7}
+body[data-layout="home"],body[data-layout="functional"]{background:var(--flow-paper)}
+body[data-layout="home"] .site-header,body[data-layout="functional"] .site-header{background:var(--flow-paper);border-color:#e9e9e3}
+body[data-layout="home"] .nav-shell,body[data-layout="functional"] .nav-shell{height:70px}
+[data-flow-hero]{margin:0 14px;min-height:clamp(565px,calc(100svh - 94px),820px);border-radius:12px;background:#123330;--hero-shrink:0px;--hero-scale:1}
+[data-flow-hero] .hero-media img{transform:scale(var(--hero-scale));transform-origin:65% 50%}
+[data-flow-hero] .hero-shade{background:linear-gradient(90deg,#102b29ec 0%,#102b29cd 25%,#102b297d 46%,#102b291a 75%,#102b2900 100%)}
+[data-flow-hero] .hero-inner{width:min(calc(100% - 10vw),1240px)}
+[data-flow-hero] .hero-copy{max-width:780px}
+[data-flow-hero] .overline{letter-spacing:.12em}
+[data-flow-hero] h1{font-size:clamp(4rem,7.2vw,7.5rem);font-weight:560;letter-spacing:-.073em}
+[data-flow-hero] .hero-tagline{max-width:520px;font-size:clamp(1.55rem,2.65vw,2.45rem);font-weight:450}
+[data-flow-hero] .hero-description{max-width:460px;color:#edf4ee}
+[data-flow-hero] .hero-copy:focus-within{opacity:1}
+.flow-editorial{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:clamp(25px,7vw,100px);margin-bottom:clamp(34px,5.8vw,84px)}
+.flow-editorial h2{font-size:clamp(3.3rem,6.25vw,6.2rem);font-weight:550;letter-spacing:-.075em;line-height:.98}
+.flow-editorial .overline{margin-bottom:18px}
+.flow-editorial-copy{padding-bottom:5px;max-width:410px}
+.flow-editorial-copy p{font-size:clamp(1rem,1.5vw,1.28rem);line-height:1.55}
+.flow-editorial-copy .btn{font-size:.97rem;margin-top:12px}
+.flow-assessments{padding:clamp(76px,10vw,144px) 0 100px}
+.assessment-story{display:grid;grid-template-columns:1.16fr .84fr;gap:clamp(28px,5.8vw,84px);align-items:start}
+.story-visual{display:none}
+.story-chapters{grid-column:1/-1;display:grid;gap:20px}
+.story-chapter{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;border-top:1px solid var(--flow-line);padding-top:22px}
+.story-inline-photo{height:clamp(260px,29vw,410px);position:relative;overflow:hidden;border-radius:8px}
+.story-inline-photo img{width:100%;height:100%;object-fit:cover}
+.story-chapter-copy{min-width:0;max-width:470px}
+.story-chapter h3{font-weight:550;font-size:clamp(2.2rem,4.4vw,4.4rem);letter-spacing:-.065em;line-height:1}
+.story-chapter p{margin-top:10px}
+.story-chapter .card-tagline{font-size:1.13rem}
+.story-chapter .actions{margin-top:22px}
+.story-visual{min-width:0;position:sticky;top:98px;height:clamp(410px,64vh,640px);border-radius:9px;overflow:hidden;background:#dde7e1;isolation:isolate}
+.story-image-stack,.story-image{position:absolute;inset:0}
+.story-image{opacity:0;transform:scale(1.075);transition:opacity .65s cubic-bezier(.25,.65,.32,1),transform 1.05s cubic-bezier(.25,.65,.32,1)}
+.story-image.is-active{opacity:1;transform:scale(1)}
+.story-image img{width:100%;height:100%;object-fit:cover}
+.story-progress{position:absolute;display:flex;gap:5px;padding:10px;bottom:12px;left:12px;border-radius:30px;background:#102a29b3}
+.story-progress i{display:block;width:22px;height:3px;border-radius:4px;background:#ffffff60;transition:background .4s,width .4s}
+.story-progress i.is-active{background:#fff;width:36px}
+@media(min-width:961px) and (prefers-reduced-motion:no-preference){
+ .flow-enabled .story-visual{display:block}
+ .flow-enabled .story-chapters{grid-column:auto;display:block}
+ .flow-enabled .story-chapter{display:flex;min-height:clamp(245px,34vh,325px);padding:33px 0;align-items:center}
+ .flow-enabled .story-chapter:last-child{border-bottom:1px solid var(--flow-line)}
+ .flow-enabled .story-inline-photo{display:none}
+ .flow-enabled [data-flow-hero]{clip-path:inset(0 var(--hero-shrink) 0 round 12px)}
+}
+.flow-treatments{background:var(--flow-forest);padding:clamp(76px,10vw,135px) 0}
+.flow-treatments .overline{color:#b4d6c8}
+.flow-treatments .flow-editorial-copy .btn{color:#e1f4e8}
+.flow-treatment-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px)}
+.flow-treatment{min-width:0}
+.flow-treatment-photo{height:clamp(280px,36vw,500px);position:relative;overflow:hidden;border-radius:8px;background:#253d39}
+.flow-treatment-photo img{width:100%;height:100%;object-fit:cover}
+.flow-treatment:nth-child(2){margin-top:clamp(20px,5vw,70px)}
+.flow-treatment-copy{padding:24px 0 0}
+.flow-treatment-copy h3{font-size:clamp(2.1rem,3.45vw,3.4rem);font-weight:550;color:white}
+.flow-treatment-copy p{margin-top:12px;max-width:510px}
+.flow-treatment-copy .actions{margin-top:18px}
+.flow-longevity{background:var(--flow-paper);padding:14px}
+.flow-longevity-frame{position:relative;min-height:660px;height:clamp(660px,53vw,790px);border-radius:10px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;justify-content:flex-start;padding:clamp(24px,4.8vw,72px)}
+.flow-longevity-frame>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.flow-longevity-copy{max-width:550px;background:var(--flow-paper);padding:clamp(28px,3.5vw,50px);border-radius:5px}
+.flow-longevity-copy h2{font-size:clamp(3rem,5vw,5rem);font-weight:550;letter-spacing:-.075em}
+.flow-longevity-copy>p:not(.overline){margin-top:17px}
+.flow-longevity-copy .actions{margin-top:20px}
+.flow-doctors{padding-block:clamp(76px,10vw,140px)}
+.flow-doctors .doctor-grid{gap:24px}
+.flow-doctors .doctor-card{background:transparent}
+.flow-doctors .doctor-photo{border-radius:7px}
+.flow-doctors .doctor-copy{padding-inline:0}
+body[data-layout="home"] .final-cta,body[data-layout="functional"] .final-cta{background:var(--flow-forest);padding-block:clamp(80px,10vw,140px)}
+body[data-layout="functional"] .page-nav{top:70px;background:var(--flow-paper)}
+body[data-layout="functional"] .recognition{padding-block:clamp(75px,9vw,130px)}
+body[data-layout="functional"] .concern-grid{margin-top:0}
+body[data-layout="functional"] .differentiation{margin:0 14px;border-radius:10px;background:var(--flow-forest)}
+body[data-layout="functional"] .journey-photo{border-radius:9px}
+body[data-layout="functional"] .patient-journey{padding-block:clamp(70px,10vw,130px)}
+@media(min-width:961px){body[data-layout="functional"] .journey-intro{position:sticky;top:145px}body[data-layout="functional"] .journey-list li{padding:38px 0}}
+[data-flow-media]>.flow-photo{transform:scale(var(--media-scale,1)) translateY(var(--media-shift,0px));transform-origin:center;will-change:auto}
+@media(max-width:960px){
+ body[data-layout="home"] .nav-shell,body[data-layout="functional"] .nav-shell{height:66px}
+ body[data-layout="functional"] .page-nav{top:66px}
+ .flow-editorial{gap:28px}
+ .story-chapter{gap:26px}
+ .story-chapter .actions{gap:8px}
+ .story-chapter .btn{white-space:normal;padding-inline:12px}
+ .flow-longevity-frame{height:620px;min-height:0}
+ .flow-longevity-copy{max-width:470px}
+}
+@media(max-width:680px){
+ body[data-layout="home"] .nav-shell,body[data-layout="functional"] .nav-shell{height:63px}
+ body[data-layout="functional"] .page-nav{top:63px}
+ [data-flow-hero]{margin:0 7px;border-radius:8px;min-height:0;padding-bottom:290px}
+ [data-flow-hero] .hero-inner{width:90%;padding-top:38px}
+ [data-flow-hero] h1{font-size:clamp(2.7rem,10.3vw,4.25rem);line-height:.98}
+ [data-flow-hero] .hero-tagline{font-size:1.45rem}
+ [data-flow-hero] .hero-description{font-size:.94rem}
+ [data-flow-hero] .hero-media{height:312px}
+ [data-flow-hero] .hero-media::after{background:linear-gradient(180deg,#123330 0%,#12333066 22%,transparent 55%)}
+ [data-flow-hero] .hero-shade{display:none}
+ .flow-editorial{grid-template-columns:1fr;gap:18px;margin-bottom:34px}
+ .flow-editorial h2{font-size:clamp(2.85rem,10.8vw,4.3rem)}
+ .flow-editorial-copy{padding:0}
+ .flow-editorial .overline{margin-bottom:13px;font-size:.7rem}
+ .flow-editorial-copy .btn{margin-top:5px}
+ .flow-assessments,.flow-treatments,.flow-doctors{padding-block:60px}
+ .story-chapters{gap:27px}
+ .story-chapter{grid-template-columns:1fr;gap:19px;padding-top:19px}
+ .story-inline-photo{height:250px}
+ .story-chapter-copy{padding-bottom:7px}
+ .story-chapter h3{font-size:2.65rem}
+ .story-chapter .actions{margin-top:17px}
+ .flow-treatment-grid{grid-template-columns:1fr;gap:34px}
+ .flow-treatment:nth-child(2){margin-top:0}
+ .flow-treatment-photo{height:280px}
+ .flow-treatment-copy{padding-top:19px}
+ .flow-longevity{padding:7px}
+ .flow-longevity-frame{height:auto;min-height:0;display:flex;flex-direction:column;padding:0;background:var(--flow-paper);border-radius:7px}
+ .flow-longevity-frame>img{position:relative;height:330px;z-index:0;object-position:60% center;transform:none!important}
+ .flow-longevity-frame>.image-note{top:295px;bottom:auto}
+ .flow-longevity-copy{width:100%;max-width:none;padding:32px 4vw 26px;border-radius:0}
+ .flow-longevity-copy h2{font-size:clamp(2.8rem,11vw,4rem)}
+ .flow-longevity-copy .btn{padding-inline:13px}
+ .flow-doctors .doctor-grid{gap:24px}
+ body[data-layout="functional"] .differentiation{margin:0 7px;border-radius:7px}
+ body[data-layout="functional"] .recognition,body[data-layout="functional"] .patient-journey{padding-block:60px}
+}
+@media(max-width:360px){
+ [data-flow-hero] h1{font-size:2.51rem}
+ .story-chapter .btn,.flow-treatment-copy .btn{padding-inline:11px;font-size:.78rem}
+ .flow-editorial h2{font-size:2.65rem}
+}
+@media(prefers-reduced-motion:reduce){
+ [data-flow-media]>.flow-photo,[data-flow-hero] .hero-media img{transform:none!important}
+ [data-flow-hero]{clip-path:none!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .flow-enabled [data-flow-hero] .hero-copy{animation:flow-arrive .9s cubic-bezier(.2,.7,.25,1) both}
+ @keyframes flow-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+}

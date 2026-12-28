@@ -13,6 +13,13 @@ for(const file of pages){
  assert(html.includes('meta name="description"'));assert(html.includes('name="robots" content="noindex,follow"'));
  for(const x of html.matchAll(/data-topic="([^"]+)"/g))assert(html.includes('<option>'+x[1]+'</option>'),file+' invalid booking topic '+x[1]);
 }
+const home=readFileSync('index.html','utf8');
+assert(home.includes('data-layout="home"')&&home.includes('data-flow-hero'),'flow hero');
+assert.equal((home.match(/data-story-chapter=/g)||[]).length,3,'three assessment chapters');
+assert.equal((home.match(/data-story-image=/g)||[]).length,3,'three assessment visuals');
+assert(home.includes('story-inline-photo'),'inline photo fallback');
+assert(home.indexOf('id="assessments"')<home.indexOf('id="treatments"'));
+assert(readFileSync('functional-consultation.html','utf8').includes('data-layout="functional"'),'functional flow');
 console.log('Static validation: '+pages.length+' pages passed.');
 const require=createRequire(import.meta.url);let chromium;
 try{({chromium}=require('playwright'))}catch{console.log('Browser checks skipped: install Playwright for local testing.');process.exit(0)}

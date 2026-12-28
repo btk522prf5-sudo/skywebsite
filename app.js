@@ -58,3 +58,59 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('reveal-pending');entry.target.classList.add('reveal-ready');observer.unobserve(entry.target)}}),{threshold:.08});
  document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('reveal-pending');observer.observe(el)}});
 }
+
+/* Native scroll-linked visual flow. No scroll hijacking, dependencies or content gating.
+   A viewport-scaled sticky image follows the assessment chapters; all text stays in the
+   document and the mobile / reduced-motion layouts render conventional inline images. */
+const flowHero=document.querySelector('[data-flow-hero]');
+const stories=[...document.querySelectorAll('[data-assessment-story]')].map(el=>({
+ el,chapters:[...el.querySelectorAll('[data-story-chapter]')],images:[...el.querySelectorAll('[data-story-image]')],indicators:[...el.querySelectorAll('[data-story-indicator]')],active:0
+}));
+const flowMedia=[...document.querySelectorAll('[data-flow-media]')];
+const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const desktop=window.matchMedia('(min-width: 961px)');
+let queued=false;
+const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n));
+function renderFlow(){
+ queued=false;
+ const enabled=!motion.matches;
+ document.documentElement.classList.toggle('flow-enabled',enabled);
+ if(!enabled)return;
+ if(flowHero){
+  const rect=flowHero.getBoundingClientRect();
+  const progress=clamp((70-rect.top)/Math.max(rect.height,1));
+  flowHero.style.setProperty('--hero-scale',String(1+progress*.075));
+  flowHero.style.setProperty('--hero-shrink',desktop.matches?(progress*24).toFixed(2)+'px':'0px');
+ }
+ for(const media of flowMedia){
+  const rect=media.getBoundingClientRect();
+  if(rect.bottom<0||rect.top>innerHeight)continue;
+  const progress=clamp((innerHeight-rect.top)/(innerHeight+rect.height));
+  const scale=desktop.matches?1.075:1.035;
+  const shift=(progress-.5)*Math.min(rect.height*(scale-1)*.8,30);
+  media.style.setProperty('--media-scale',String(scale));
+  media.style.setProperty('--media-shift',shift.toFixed(2)+'px');
+ }
+ if(desktop.matches)for(const story of stories){
+  const marker=innerHeight*.46;
+  let index=0,best=Infinity;
+  story.chapters.forEach((chapter,i)=>{
+   const r=chapter.getBoundingClientRect();
+   const distance=Math.abs((r.top+r.bottom)/2-marker);
+   if(distance<best){best=distance;index=i}
+  });
+  if(index!==story.active){
+   story.active=index;
+   story.images.forEach((image,i)=>image.classList.toggle('is-active',i===index));
+   story.indicators.forEach((indicator,i)=>indicator.classList.toggle('is-active',i===index));
+  }
+ }
+}
+function queueFlow(){if(!queued){queued=true;requestAnimationFrame(renderFlow)}}
+if(flowHero||stories.length||flowMedia.length){
+ window.addEventListener('scroll',queueFlow,{passive:true});
+ window.addEventListener('resize',queueFlow,{passive:true});
+ motion.addEventListener('change',queueFlow);
+ desktop.addEventListener('change',queueFlow);
+ queueFlow();
+}
