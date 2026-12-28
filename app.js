@@ -21,8 +21,9 @@ const attribution=readAttribution();
 document.querySelectorAll('a[href]').forEach(a=>{
  const href=a.getAttribute('href');
  if(!href||href.startsWith('#')||!href.startsWith('/'))return;
- const url=new URL(href,location.origin);
- if(url.origin!==location.origin)return;
+ const origin=new URL(document.baseURI).origin;
+ const url=new URL(href,origin);
+ if(url.origin!==origin)return;
  for(const key of UTMS){if(attribution[key]&&!url.searchParams.has(key))url.searchParams.set(key,attribution[key])}
  a.href=url.pathname+url.search+url.hash;
 });

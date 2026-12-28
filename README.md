@@ -27,3 +27,5 @@ Published clinic information reviewed: https://skyclinic.com.my/ ; https://skycl
 
 ## Before production
 Preview contains SEO metadata, canonical preview URLs, OG tags, schema.org MedicalClinic/Service/WebPage, sitemap and explicit noindex. Once launch is approved, update `clinic.preview` to the official site, replace noindex with appropriate indexing policy, revise sitemap and robots as required. Verify clinic phone, address, professional credentials, service catalogue, price/inclusions, actual booking integration, approved imagery, consent, original WordPress store, legal and article routes, existing SEO/redirect inventory, DNS, SSL and rollback plan. Do not connect official domain before that review.
+
+Responsive QA: the preview build includes an unlinked, noindex-only `/_responsive-check` developer page that renders same-origin generated HTML in fixed-width preview frames (320, 390 and 900 px). It is omitted when the configured domain is changed from vercel.app. Real-device and mobile browser testing remain recommended before production.

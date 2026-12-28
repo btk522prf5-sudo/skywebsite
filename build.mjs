@@ -64,4 +64,5 @@ mkdirSync('public',{recursive:true});
 for(const page of pages)copyFileSync((page.slug||'index')+'.html','public/'+(page.slug||'index')+'.html');
 for(const file of ['styles.css','app.js','robots.txt','sitemap.xml'])copyFileSync(file,'public/'+file);
 cpSync('assets','public/assets',{recursive:true});
+if(clinic.preview.endsWith('.vercel.app'))copyFileSync('qa/responsive.html','public/_responsive-check.html');
 console.log('Built '+pages.length+' static pages into public/.');
