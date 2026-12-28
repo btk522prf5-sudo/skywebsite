@@ -1,30 +1,29 @@
-# The KL Sky Clinic — Website Redesign
-A responsive, static HTML/CSS/JS prototype for deployment to Vercel from GitHub. No build, framework, database or package installation is required, keeping the first release fast and simple to maintain.
+# The KL Sky Clinic — Service-first redesign
 
-## Local preview
-From this directory run `python3 -m http.server 8000`, then open http://localhost:8000.
+Premium multi-page static HTML/CSS/JavaScript site built on the existing repository and Vercel configuration. The existing lightweight architecture was deliberately retained instead of migrating frameworks or introducing third-party runtime dependencies. The live preview is https://sky-clinic-redesign.vercel.app; the official website and its e-commerce flow remain unchanged.
 
-## GitHub / Vercel
-1. Create a private GitHub repository.
-2. Upload the contents of this folder to the root of the repository.
-3. In Vercel, add a new project and import the repository. Choose the **Other** framework preset. Leave build and install commands blank; use root-directory output.
-4. Review the Vercel URL on desktop and mobile. **Keep the existing domain attached to the current website.**
-5. Before domain cutover, review marketing/medical claims, branding, verified clinic details, WhatsApp number, all approved doctor names/areas of interest, privacy notices, analytics, existing patient booking workflows, e-commerce, and a complete URL/SEO redirect inventory. Preserve old product and checkout routes or arrange a separate shop subdomain. Verify DNS, SSL and rollback plan; only then connect the custom domain.
+## Development
+- `npm run build` generates all 17 static pages, sitemap and robots file using `build.mjs` and `content.mjs`. Static HTML is checked in so Vercel can serve it without a framework.
+- `npm run lint` checks JavaScript syntax.
+- `npm test` validates all routes, links, images references, heading structure, booking topics and structured data. If Playwright and Chromium are available it also runs local browser tests at 1440, 900, 390 and 320 px, checks images and overflow, FAQ, mobile navigation, booking selection, campaign preservation and console errors. For browser testing install Playwright and Chromium locally or set CHROMIUM_PATH to a valid installed executable.
+- `content.mjs` centralises service, clinic, doctor, assessment and programme copy; `build.mjs` contains shared page layout, consultation landing page, generic service template, and category pages. Update the content then rebuild.
+- All CSS is in `styles.css`. All interactions are in `app.js`; no framework or runtime dependency. Native dialogs, semantic sections, focus rings, reduced motion, and responsive image layouts.
+- Vercel cleanUrls serves the generated pages without .html. Existing project remains linked to GitHub.
 
-## Included
-- Responsive landing page and mobile navigation.
-- Main care areas with explanatory dialogs, screening and doctor cards, FAQs.
-- WhatsApp appointment draft with selectable interest/doctor; no personal data stored by the site.
-- Telephone link, directions, original privacy and terms links, and official social channels.
+## Content & assets
+Official original logo and doctor portraits downloaded from https://skyclinic.com.my/about-us/:
+- Logo: https://skyclinic.com.my/wp-content/uploads/2022/09/LOGO-SKY-CLINIC.svg
+- Roland: https://skyclinic.com.my/wp-content/uploads/2023/02/dr-roland-2.png
+- Shashi: https://skyclinic.com.my/wp-content/uploads/2023/05/DrSashi-768x768.jpeg
 
-## Content notes
-- Text is newly written based on the current clinic site, the clinic's stated priorities and available team information. No health outcome promises, patient testimonials or prices were reproduced.
-- The illustrated hero is conceptual and not an actual clinic interior or identifiable doctor. Replace with an approved clinic photography asset if desired. The wordmark and icon are provisional, not the clinic's verified official branding.
-- Confirm phone +60 16-282 3679 and address B1-36-2 Soho Suites KLCC before cutover. Reference: https://skyclinic.com.my/privacy-policy/ and https://skyclinic.com.my/about-us/. Doctor affiliations/areas and current offerings need owner verification.
-- A complete production migration of the WordPress store, articles, existing legal URLs, SEO metadata and any existing integrations is not included in this landing-page prototype.
+Published clinic information reviewed: https://skyclinic.com.my/ ; https://skyclinic.com.my/your-body/ ; https://skyclinic.com.my/joint-health/ ; https://skyclinic.com.my/health-and-wellness-for-men/ ; https://skyclinic.com.my/ujiandarah/ ; https://skyclinic.com.my/about-us/. Photos of consultations, labs, lifestyle scenes and treatments are conceptual/generated and visibly identified as illustrative. Doctor bios are paraphrased, using official source where available. Dr Iswaran's portrait and formal credentials remain pending rather than fabricated. Formal credentials, all service names, fees, inclusions, duration, availability and clinical content must be approved by the clinic before public launch. The named screening and longevity programmes are based on clinic-provided context; exact details remain explicitly pending. No outcomes, testimonials, unverified pricing or statistics.
 
-## Design iteration: minimal editorial
-The updated design uses an original minimalist, typography-led direction informed by premium technology brand websites: large editorial headlines, full-width lifestyle photography, an immersive screening feature and restrained motion. The Sky Clinic identity and healthcare-specific navigation remain distinct. Additional generated photography is illustrative, not a representation of the actual clinic, its laboratory or its personnel. Replace illustrations and provisional wordmark with approved brand assets before public launch.
+## Marketing & booking
+- All booking actions open an online appointment-request dialog with a selected service and optional doctor. The request continues in WhatsApp to the verified published number. No slot is reserved and no form or patient data is stored on the site. An approved independent online booking URL/backend has not been provided.
+- Campaign parameters (UTMs, gclid, gbraid, wbraid, fbclid) are retained on same-origin navigations and in session storage. They are not appended to third-party links or WhatsApp messages.
+- Generic first-party `dataLayer` and `sky:marketing` events: `sky_booking_open`, `sky_contact_outbound`. These are click intent signals, NOT completed appointments, leads or medical outcomes. No service name, person, doctor, symptoms or form value is attached. No vendor scripts or IDs are installed.
+- For GA4, Meta Pixel, Google Ads: obtain approved tracking IDs, consent/privacy design and healthcare advertising compliance review first. Configure approved generic events only, suppress sensitive page URL/query/referrer and form data, disable automatic collection/re-marketing on sensitive health pages as necessary. Never transmit health status, selected service/doctor, form contents or other sensitive individual information. Confirm actual appointment conversions through an approved privacy-safe booking integration, not an outbound click.
+- Review privacy/cookie notices and consent requirements before enabling any analytics or third-party script. Current implementation does not send events to analytics vendors.
 
-## Service-first homepage
-The homepage now opens directly with Functional Consultation, using a warm editorial consultation visual and dedicated enquiry actions. Health screening follows, highlighting Sky 2, Hormone Panel and Iron Panel as named service packages, and presents men's health, women's health, metabolic and heart health, gut health and healthy ageing as dedicated service showcases. Booking topics follow the selected service/package. Package descriptions are deliberately broad; confirm availability, current inclusions and pricing with the clinic before launch. Photography is conceptual and labelled as illustrative.
+## Before production
+Preview contains SEO metadata, canonical preview URLs, OG tags, schema.org MedicalClinic/Service/WebPage, sitemap and explicit noindex. Once launch is approved, update `clinic.preview` to the official site, replace noindex with appropriate indexing policy, revise sitemap and robots as required. Verify clinic phone, address, professional credentials, service catalogue, price/inclusions, actual booking integration, approved imagery, consent, original WordPress store, legal and article routes, existing SEO/redirect inventory, DNS, SSL and rollback plan. Do not connect official domain before that review.

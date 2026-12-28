@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sky-clinic-redesign.vercel.app/sitemap.xml

@@ -1,0 +1,50 @@
+import {readdirSync,readFileSync,existsSync} from 'node:fs';
+import {strict as assert} from 'node:assert';
+import {createServer} from 'node:http';
+import {join,extname} from 'node:path';
+import {createRequire} from 'node:module';
+const pages=readdirSync('.').filter(f=>f.endsWith('.html'));
+for(const file of pages){
+ const html=readFileSync(file,'utf8');
+ assert.equal((html.match(/<h1\b/g)||[]).length,1,file+' single h1');
+ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,file+' duplicate ids');
+ for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const href=m[1];if(href.startsWith('#'))assert(ids.includes(href.slice(1)),file+' anchor '+href);if(href.startsWith('/')&&!href.startsWith('//')){const path=href.split(/[?#]/)[0].slice(1)||'index.html';assert(existsSync(path)||existsSync(path+'.html'),file+' missing '+path)}}
+ const schema=html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);assert(schema,file+' schema');JSON.parse(schema[1]);
+ assert(html.includes('meta name="description"'));assert(html.includes('name="robots" content="noindex,follow"'));
+ for(const x of html.matchAll(/data-topic="([^"]+)"/g))assert(html.includes('<option>'+x[1]+'</option>'),file+' invalid booking topic '+x[1]);
+}
+console.log('Static validation: '+pages.length+' pages passed.');
+const require=createRequire(import.meta.url);let chromium;
+try{({chromium}=require('playwright'))}catch{console.log('Browser checks skipped: install Playwright for local testing.');process.exit(0)}
+const chromePath=process.env.CHROMIUM_PATH||chromium.executablePath();
+if(!existsSync(chromePath)){console.log('Browser checks skipped: Chromium executable not installed; set CHROMIUM_PATH or install Playwright Chromium.');process.exit(0)}
+const mimes={'.html':'text/html','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.xml':'application/xml'};
+const server=createServer((req,res)=>{let path=decodeURIComponent(new URL(req.url,'http://localhost').pathname).slice(1)||'index.html';if(!extname(path))path+='.html';if(path.includes('..')||!existsSync(path)){res.writeHead(404);res.end();return}res.setHeader('Content-Type',mimes[extname(path)]||'text/plain');res.end(readFileSync(path))});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+let browser;
+try{
+ browser=await chromium.launch({headless:true,executablePath:chromePath,args:['--no-sandbox']});
+ for(const width of [1440,900,390,320]){
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  for(const route of ['/', '/functional-consultation','/health-assessments','/iv-therapy','/longevity','/our-doctors','/consultations']){
+   await page.goto(base+route+'?utm_source=test&gclid=abc');await page.waitForLoadState('load');
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+route+' @ '+width);
+   await page.evaluate(async()=>{for(const i of document.images){i.loading='eager'}await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))});
+   const broken=await page.evaluate(()=>[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src));assert(!broken.length,'broken images '+broken.join(', '));
+   assert.equal(await page.locator('h1').count(),1);
+   if((width===1440||width===390)&&['/','/functional-consultation'].includes(route)){await page.screenshot({path:'/tmp/sky-'+(route==='/'?'home':'consult')+'-'+width+'.png',fullPage:false});}
+  }
+  await page.goto(base+'/?utm_source=test&gclid=abc');
+  await page.getByRole('link',{name:'Learn More',exact:true}).first().click();
+  assert(page.url().includes('/functional-consultation?'));assert(page.url().includes('utm_source=test'));
+  await page.locator('.hero button[data-book]').click();
+  assert.equal(await page.locator('#topic').inputValue(),'Functional consultation');
+  assert(await page.locator('#booking-dialog').isVisible());
+  await page.getByRole('button',{name:'Close booking'}).click();
+  assert(!(await page.locator('#booking-dialog').isVisible()));
+  await page.locator('#faq summary').first().click();assert(await page.locator('#faq details').first().getAttribute('open')!==null);
+  if(width<=900){await page.locator('.menu-toggle').click();assert(await page.locator('#primary-nav').isVisible());await page.locator('#primary-nav a').first().click();assert(page.url().includes('/consultations'));if(width<=680)assert(await page.locator('.mobile-book').isVisible());}
+  assert(!errors.length,errors.join('; '));await context.close();console.log('Browser tests passed at '+width+'px.');
+ }
+}catch(e){console.error(e);process.exitCode=1}finally{if(browser)await browser.close();server.close()}
