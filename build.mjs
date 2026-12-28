@@ -45,6 +45,17 @@ function flowAssessments(){
  <div class="story-chapters">${assessments.map((s,i)=>`<article class="story-chapter" data-story-chapter="${i}"><div class="story-inline-photo">${img(s.image,s.alt)}${illustrative}</div><div class="story-chapter-copy"><h3>${esc(s.name)}<span>.</span></h3><p class="card-tagline">${esc(s.tagline)}</p><p>${esc(s.description)}</p><div class="actions">${link('/'+s.slug,'Learn More','btn-outline')}${button(s.topic,'Book Consultation')}</div></div></article>`).join('')}</div></div>
  <p class="fine-print after-note">Assessment suitability, exact inclusions and current fees are confirmed by the clinic.</p></div></section>`;
 }
+const specialties=[
+ ['metabolic-heart-health','Heart health','M20.8 5.6A5.4 5.4 0 0 0 12 6.4 5.4 5.4 0 0 0 3.2 5.6C-.5 10 4 15.6 12 21c8-5.4 12.5-11 8.8-15.4ZM3 12h5l2-4 3 8 2-4h6'],
+ ['hormone-panel','Hormones','M7 4h4l3 5-3 5H5L2 9l3-5h2ZM14 9h5l3 5-3 5h-6l-2.5-4M7 7H6l-1.3 2M16 16h1.5l1.2-2'],
+ ['gut-health','Gut health','M9 2v4c0 2 2 3 3 1 3-5 10-3 10 4 0 6-5 10-11 8-3-1-5-2-5 3M5 2v4c0 4 4 5 3 7-1 2-6 0-6 9M13 16q5 0 6-5'],
+ ['joint-health','Joint health','M7 2v3c0 1-3 2-3 5a3 3 0 0 0 5 2l1-1a3.5 3.5 0 1 0 3-6V2M17 22v-3c0-1 3-2 3-5a3 3 0 0 0-5-2l-1 1a3.5 3.5 0 1 0-3 6v3'],
+ ['longevity','Longevity','M3 21 16 8M6 18C1 6 13 6 21 3c-1 10-3 19-15 15ZM11 13h5M11 13V9']
+];
+const careIcon=path=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="${path}"/></svg>`;
+function careCard(href,title,description,icon){
+ return `<a class="care-card" href="/${href}"><div aria-hidden="true">${careIcon(icon)}${careIcon('M5 19 19 5M5 5h14v14')}</div><h3>${title}</h3><p>${description}</p></a>`;
+}
 const clinicalHero=`<div class="flight" id="home">
 <section class="sky-view" data-sky-hero aria-label="The KL Sky Clinic, Kuala Lumpur">
 <div class="scene" aria-hidden="true"><video muted playsinline loop></video><canvas></canvas></div>
@@ -58,11 +69,27 @@ const clinicalHero=`<div class="flight" id="home">
 <button class="pause" aria-label="Pause animation"><span></span></button>
 </div>
 </section></div>
-<section class="sky-care" id="approach">
-<p class="overline">Functional consultation</p>
-<h2>Health for the life<br>you want to <i>live.</i></h2>
-<p>What would you like to have more energy for? Start with a conversation about your health history, daily routines and priorities.</p>
+<section class="sky-care" id="approach" aria-labelledby="care-title">
+<nav class="care-topics" aria-label="Explore health topics">${specialties.map(([slug,name,icon])=>`<a href="/${slug}">${careIcon(icon)}${name}</a>`).join('')}</nav>
+<div class="care-panel">
+ <div class="care-portrait">${img('morning-run.webp','Illustration of a smiling runner lifting her visor in the morning sun')}</div>
+ <div class="care-content">
+  <div class="care-opening">
+   <p class="care-label">Welcome to The KL Sky Clinic</p>
+   <h2 id="care-title"><span>Health for the life</span> <span>you want to live.</span></h2>
+   <p>From a change in your energy to a question about your family history, bring what’s on your mind. We’ll start there.</p>
+  </div>
+  <div class="care-options">
+   ${careCard('functional-consultation','Consultations','Talk through your symptoms, daily habits and goals with a doctor.','M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 10.5h6m-3-3v6')}
+   ${careCard('health-assessments','Health assessments','Explore screening options and find out which tests may be useful for you.','M2 12h5l3-9 4 18 3-9h5')}
+  </div>
+ </div>
+</div>
+<div class="care-invitation">
+<h2><span>What would you like</span> <span>more energy for?</span></h2>
+<p>Whether it’s an early run or an evening with your family, tell us what matters to you at your first functional consultation.</p>
 <div class="actions">${button()}${link('/functional-consultation','Learn More')}</div>
+</div>
 </section>`;
 const home=clinicalHero+flowAssessments()+
 `<section class="section flow-treatments dark" id="treatments"><div class="wrap"><div class="flow-editorial"><div class="reveal"><p class="overline">Treatments &amp; therapies</p><h2>Care that fits<br>your needs<span>.</span></h2></div><div class="flow-editorial-copy reveal"><p>Explore clinically guided treatment options with your doctor.</p>${link('/treatments','Explore treatments','btn-text')}</div></div><div class="flow-treatment-grid">${otherServices.filter(s=>s.category==='Treatments').map(s=>`<article class="flow-treatment reveal"><div class="flow-treatment-photo" data-flow-media>${img(s.image,s.alt,'flow-photo')}${illustrative}</div><div class="flow-treatment-copy"><h3>${esc(s.name)}<span>.</span></h3><p>${esc(s.description)}</p><div class="actions">${link('/'+s.slug,'Learn More','btn-outline-light')}${button(s.topic,'Book Consultation',true)}</div></div></article>`).join('')}</div></div></section>`+

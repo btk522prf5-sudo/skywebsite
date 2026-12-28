@@ -6,7 +6,7 @@
 .scene,.scene>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .scene{background:center center/cover url(/assets/sky/covered-wide.jpg)}
 .intro{position:absolute;top:24%;transform:translateY(-50%);width:100%;text-align:center;text-shadow:0 2px 22px #17457644}
-.intro h1,.sky-care h2{font:normal min(8.5vw,14.5svh)/1 Instrument,serif;word-spacing:.04em;letter-spacing:-.033em;margin:0}
+.intro h1{font:normal min(8.5vw,14.5svh)/1 Instrument,serif;word-spacing:.04em;letter-spacing:-.033em;margin:0}
 .intro p,.controls{font-weight:650;text-transform:uppercase;letter-spacing:.19em}
 .intro p{justify-content:center;gap:1.2em;font-size:clamp(10px,.85vw,15px);margin:2.4svh 0 0}
 .intro b{width:5px;height:5px;background:#ffdea2;transform:rotate(45deg)}
@@ -72,10 +72,6 @@
 .explore{position:absolute;left:50%;transform:translateX(-50%)}
 .intro p,.explore,.location{display:flex;align-items:center}
 .pause{padding:0;background:none;color:inherit}
-.sky-care{text-align:center;position:relative;padding:clamp(68px,10svh,125px) 6vw 6svh;background:linear-gradient(transparent,white 46%)}
-.sky-care h2{font-size:clamp(50px,6.7vw,112px);margin:.34em auto;color:#183c4e}
-.sky-care p:not(.overline){max-width:520px;margin:auto}
-.sky-care .actions{justify-content:center;margin-top:28px}
 body[data-layout="home"] .site-header{position:fixed;width:100%;transition:background .25s}
 body[data-layout="home"].on-sky .site-header{background:transparent;border-color:transparent}
 .on-sky .brand-logo{filter:brightness(0) invert(1)}
@@ -87,5 +83,111 @@ body[data-layout="home"].on-sky .site-header{background:transparent;border-color
 @media(prefers-reduced-motion:no-preference){.sky-care{margin-top:-74svh}}
 @media(max-height:540px){.on-sky .nav-shell{height:48px}.on-sky .brand-logo{height:39px}}
 @media(scripting:none){.flight{height:100svh}.sky-care{margin-top:0}.scene{background-image:url(/assets/sky/wide.jpg)}.controls{display:none}}
-.btn[data-book] span{display:inline-block;width:13px;height:13px;font-size:0;background:currentColor;clip-path:polygon(16% 0,100% 0,100% 84%,89% 84%,89% 20%,9% 100%,0 91%,80% 11%,16% 11%)}
+.btn[data-book] span,.mobile-book [data-contact] span{display:inline-block;width:13px;height:13px;font-size:0;background:currentColor;clip-path:polygon(16% 0,100% 0,100% 84%,89% 84%,89% 20%,9% 100%,0 91%,80% 11%,16% 11%)}
 .on-sky .nav-shell{padding-top:9px}
+
+/* The first white section overlaps the final descent through the clouds. */
+.sky-care{
+ --care-ink:#132e41;
+ position:relative;
+ font-family:Manrope,var(--font);
+ text-align:center;
+ color:var(--care-ink);
+ background:linear-gradient(transparent,white 19svh);
+}
+.sky-care svg{width:1.35em;height:1.35em;flex-shrink:0}
+.care-topics{
+ width:min(85%,1260px);
+ margin:auto;
+ padding:clamp(56px,9svh,116px) 0;
+ display:flex;
+ justify-content:space-between;
+}
+.care-topics a{
+ min-height:44px;
+ display:flex;
+ align-items:center;
+ gap:.46em;
+ color:#60717d;
+ font-size:clamp(14px,1.45vw,22px);
+ font-weight:690;
+ letter-spacing:-.04em;
+ transition:color .3s;
+}
+.care-topics a:hover{color:var(--brand)}
+.care-panel{
+ width:min(94%,1440px);
+ margin:auto;
+ background:#eaf5fd;
+ border-radius:24px;
+ padding:clamp(10px,1vw,16px);
+ display:grid;
+ grid-template-columns:38.5% 1fr;
+}
+.care-portrait{position:relative;overflow:hidden;border-radius:16px;background:#c4e0f6;aspect-ratio:4/5;width:100%;min-height:100%}
+.care-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 42%}
+.care-content{padding:0 clamp(14px,3.5vw,54px);display:flex;flex-direction:column;gap:clamp(32px,3.8vw,60px)}
+.care-opening{margin:auto;padding-top:clamp(32px,4vw,62px)}
+.sky-care h2{
+ font:500 clamp(36px,3.55vw,56px)/1.065 Manrope,var(--font);
+ letter-spacing:-.062em;
+ text-wrap:balance;
+ margin:0 auto;
+}
+.sky-care h2 span{display:block;color:inherit}
+.sky-care p{font-size:clamp(15px,1.21vw,19px);line-height:1.47;letter-spacing:-.021em;color:#526776;text-wrap:pretty}
+.sky-care .care-label{font-size:clamp(12px,.925vw,15px);color:#324e61;font-weight:600;margin-bottom:clamp(24px,2.9vw,44px)}
+.care-opening p:last-child,.care-invitation p{max-width:29em;margin:clamp(22px,2.2vw,34px) auto 0;text-wrap:balance}
+.care-options{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.35vw,21px)}
+.care-card{
+ display:block;
+ background:white;
+ padding:clamp(18px,1.8vw,28px);
+ border-radius:16px;
+ text-align:left;
+ transition:box-shadow .4s;
+}
+.care-card div{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(26px,2.7vw,42px)}
+.care-card svg:first-child{width:40px;height:40px;padding:9px;background:#edf7fe;border-radius:50%;color:#255776}
+.care-card svg:last-child{width:18px;color:#486779}
+.care-card h3{font-size:clamp(17px,1.44vw,23px);font-weight:600;letter-spacing:-.042em;line-height:1.2}
+.care-card p{font-size:clamp(14px,1vw,16px);margin-top:14px}
+.care-card:is(:hover,:focus-visible){box-shadow:0 12px 34px #36678721}
+.care-invitation{padding:clamp(84px,10vw,162px) 5%;background:linear-gradient(white 78%,var(--flow-paper))}
+.care-invitation h2{font-size:clamp(40px,4.6vw,74px)}
+.sky-care .actions{justify-content:center;margin-top:30px}
+@media(prefers-reduced-motion:no-preference){
+ .care-card svg:last-child{transition:transform .3s}
+ .care-card:hover svg:last-child{transform:translate(2px,-2px)}
+}
+@media(max-width:1050px){
+ .care-content{padding:0 14px 0 24px}
+ .care-topics{width:90%}
+}
+@media(max-width:850px){
+ .care-panel{max-width:680px;grid-template-columns:1fr}
+ .care-portrait{aspect-ratio:1.65;min-height:0}
+ .care-portrait img{object-position:50% 33%}
+ .care-content{padding:0 4px 4px}
+ .care-opening{padding:36px 12px 0}
+ .care-topics a{flex-direction:column;gap:7px}
+ .care-topics svg{width:24px;height:24px}
+ .care-topics{padding:56px 0}
+ .sky-care .care-label{margin-bottom:18px}
+ .care-invitation h2{font-size:clamp(31px,7.85vw,44px)}
+}
+@media(max-width:570px){
+ .care-topics{width:95%;padding:46px 0}
+ .care-topics a{font-size:clamp(10px,2.85vw,14px);font-weight:650}
+ .care-topics svg{width:22px;height:22px}
+ .care-panel{border-radius:20px}
+ .care-portrait{aspect-ratio:1.25;border-radius:13px}
+ .care-content{padding:0;gap:26px}
+ .care-opening h2{font-size:clamp(28px,8.5vw,40px)}
+ .care-opening p:last-child{margin-top:18px}
+ .care-options{grid-template-columns:1fr;gap:10px}
+ .care-card{padding:20px 20px 22px;border-radius:13px}
+ .care-card div{margin-bottom:18px}
+ .care-card h3{font-size:19px}
+ .care-card p{margin-top:8px}
+}

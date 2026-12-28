@@ -149,3 +149,25 @@ window.addEventListener('scroll',navSurface,{passive:true})
 window.addEventListener('resize',navSurface)
 reduced.addEventListener('change',navSurface)
 navSurface()
+
+// Keep each reveal independent so stacked content enters as it is read on mobile.
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
+  const enter=(trigger,targets,from,stagger=.10)=>{
+    gsap.from(targets,{
+      ...from,opacity:0,stagger,duration:.85,ease:'power3.out',clearProps:'opacity,transform,filter',
+      scrollTrigger:{trigger,start:'top 94%',once:true}
+    })
+  }
+  enter('.care-topics','.care-topics a',{y:12},.055)
+  gsap.from('.care-portrait img',{
+    scale:1.32,transformOrigin:'45% 40%',ease:'power2.out',
+    scrollTrigger:{trigger:'.care-portrait',start:'top 96%',end:'top 22%',scrub:.45}
+  })
+  for(const block of ['.care-opening','.care-invitation']){
+    enter(block,block+' h2 span',{y:24,filter:'blur(9px)'},.145)
+    enter(block+' p:last-of-type',block+' p:last-of-type',{y:14})
+  }
+  document.querySelectorAll('.care-card').forEach((card,i)=>{
+    enter(card,card,{y:28,delay:card.offsetTop===document.querySelector('.care-card').offsetTop?i*.12:0})
+  })
+})
