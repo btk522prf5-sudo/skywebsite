@@ -22,3 +22,6 @@ From this directory run `python3 -m http.server 8000`, then open http://localhos
 - The illustrated hero is conceptual and not an actual clinic interior or identifiable doctor. Replace with an approved clinic photography asset if desired. The wordmark and icon are provisional, not the clinic's verified official branding.
 - Confirm phone +60 16-282 3679 and address B1-36-2 Soho Suites KLCC before cutover. Reference: https://skyclinic.com.my/privacy-policy/ and https://skyclinic.com.my/about-us/. Doctor affiliations/areas and current offerings need owner verification.
 - A complete production migration of the WordPress store, articles, existing legal URLs, SEO metadata and any existing integrations is not included in this landing-page prototype.
+
+## Design iteration: minimal editorial
+The updated design uses an original minimalist, typography-led direction informed by premium technology brand websites: large editorial headlines, full-width lifestyle photography, an immersive screening feature and restrained motion. The Sky Clinic identity and healthcare-specific navigation remain distinct. Additional generated photography is illustrative, not a representation of the actual clinic, its laboratory or its personnel. Replace illustrations and provisional wordmark with approved brand assets before public launch.

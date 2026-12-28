@@ -39,3 +39,20 @@ document.querySelector('#booking-form').addEventListener('submit',e=>{
   booking.close();
 });
 document.querySelector('#year').textContent=new Date().getFullYear();
+
+// Progressive, one-time entrance transitions. Content remains visible without JS or reduced-motion preferences.
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.remove('reveal-pending');
+      entry.target.classList.add('reveal-ready');
+      observer.unobserve(entry.target);
+    }
+  }), {threshold: .08});
+  document.querySelectorAll('.section-heading, .care-card, .doctor-card, .intro-inner, .screening-intro, .screening-card, .approach-copy, .faq-list, .visit-copy').forEach(el => {
+    if (el.getBoundingClientRect().top > window.innerHeight) {
+      el.classList.add('reveal-pending');
+      observer.observe(el);
+    }
+  });
+}
