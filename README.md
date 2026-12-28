@@ -3,7 +3,7 @@
 Premium multi-page static HTML/CSS/JavaScript site built on the existing repository and Vercel configuration. The existing lightweight architecture was deliberately retained instead of migrating frameworks or introducing third-party runtime dependencies. The live preview is https://sky-clinic-redesign.vercel.app; the official website and its e-commerce flow remain unchanged.
 
 ## Development
-- `npm run build` generates all 17 static pages, sitemap and robots file using `build.mjs` and `content.mjs`. Static HTML is checked in so Vercel can serve it without a framework.
+- `npm run build` generates all 17 static pages, sitemap and robots file using `build.mjs` and `content.mjs`. Static HTML is checked in for review; the build also exports deployable HTML, CSS, JS and assets to public/ for Vercel.
 - `npm run lint` checks JavaScript syntax.
 - `npm test` validates all routes, links, images references, heading structure, booking topics and structured data. If Playwright and Chromium are available it also runs local browser tests at 1440, 900, 390 and 320 px, checks images and overflow, FAQ, mobile navigation, booking selection, campaign preservation and console errors. For browser testing install Playwright and Chromium locally or set CHROMIUM_PATH to a valid installed executable.
 - `content.mjs` centralises service, clinic, doctor, assessment and programme copy; `build.mjs` contains shared page layout, consultation landing page, generic service template, and category pages. Update the content then rebuild.

@@ -1,4 +1,4 @@
-import {writeFileSync} from 'node:fs';
+import {writeFileSync,mkdirSync,cpSync,copyFileSync} from 'node:fs';
 import {clinic,doctors,assessments,otherServices,programmes,journey,faq} from './content.mjs';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const img=(asset,alt,cls='',priority=false)=>`<img class="${cls}" src="/assets/${esc(asset)}" alt="${esc(alt)}" decoding="async" ${priority?'fetchpriority="high"':'loading="lazy"'}>`;
@@ -60,4 +60,8 @@ const pages=[{slug:'',title:'Functional Consultation & Lifestyle Medicine',desc:
 for(const p of pages)writeFileSync((p.slug||'index')+'.html',shell(p));
 writeFileSync('robots.txt','User-agent: *\nAllow: /\nSitemap: '+clinic.preview+'/sitemap.xml\n');
 writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.map(p=>'<url><loc>'+clinic.preview+(p.slug?'/'+p.slug:'/')+'</loc></url>').join('')+'</urlset>\n');
-console.log('Built '+pages.length+' static pages.');
+mkdirSync('public',{recursive:true});
+for(const page of pages)copyFileSync((page.slug||'index')+'.html','public/'+(page.slug||'index')+'.html');
+for(const file of ['styles.css','app.js','robots.txt','sitemap.xml'])copyFileSync(file,'public/'+file);
+cpSync('assets','public/assets',{recursive:true});
+console.log('Built '+pages.length+' static pages into public/.');
