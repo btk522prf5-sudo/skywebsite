@@ -37,14 +37,6 @@ function faqSection(){return `<section class="section wrap faq-section" id="faq"
 function programmeCards(){return `<div class="programme-grid">${programmes.map(p=>`<article class="programme-card reveal"><h3>${p.name}<span>.</span></h3><p>${esc(p.description)}</p><p class="fine-print">Programme details, duration and fee to be confirmed.</p>${button(p.name+' longevity programme','Enquire')}</article>`).join('')}</div>`}
 /* The homepage is an editorial, progressively enhanced scroll story.
    All service details and links remain usable without animation or JavaScript. */
-function flowAssessments(){
- return `<section class="section flow-assessments" id="assessments"><div class="wrap">
- <div class="flow-editorial"><div class="reveal"><p class="overline">Health assessments</p><h2>A clearer picture.<br>Of your health<span>.</span></h2></div><div class="flow-editorial-copy reveal"><p>Explore doctor-guided health assessments to better understand your health and discuss the next steps that are right for you.</p>${link('/health-assessments','Explore assessments','btn-text')}</div></div>
- <div class="assessment-story" data-assessment-story>
- <div class="story-visual" aria-hidden="true"><div class="story-image-stack">${assessments.map((s,i)=>`<div class="story-image ${i===0?'is-active':''}" data-story-image="${i}">${img(s.image,'', 'flow-photo')}</div>`).join('')}</div>${illustrative}<div class="story-progress">${assessments.map((_,i)=>`<i class="${i===0?'is-active':''}" data-story-indicator="${i}"></i>`).join('')}</div></div>
- <div class="story-chapters">${assessments.map((s,i)=>`<article class="story-chapter" data-story-chapter="${i}"><div class="story-inline-photo">${img(s.image,s.alt)}${illustrative}</div><div class="story-chapter-copy"><h3>${esc(s.name)}<span>.</span></h3><p class="card-tagline">${esc(s.tagline)}</p><p>${esc(s.description)}</p><div class="actions">${link('/'+s.slug,'Learn More','btn-outline')}${button(s.topic,'Book Consultation')}</div></div></article>`).join('')}</div></div>
- <p class="fine-print after-note">Assessment suitability, exact inclusions and current fees are confirmed by the clinic.</p></div></section>`;
-}
 const specialties=[
  ['metabolic-heart-health','Heart health','M20.8 5.6A5.4 5.4 0 0 0 12 6.4 5.4 5.4 0 0 0 3.2 5.6C-.5 10 4 15.6 12 21c8-5.4 12.5-11 8.8-15.4ZM3 12h5l2-4 3 8 2-4h6'],
  ['hormone-panel','Hormones','M7 4h4l3 5-3 5H5L2 9l3-5h2ZM14 9h5l3 5-3 5h-6l-2.5-4M7 7H6l-1.3 2M16 16h1.5l1.2-2'],
@@ -91,10 +83,84 @@ const clinicalHero=`<div class="flight" id="home">
 <div class="actions">${button()}${link('/functional-consultation','Learn More')}</div>
 </div>
 </section>`;
-const home=clinicalHero+flowAssessments()+
-`<section class="section flow-treatments dark" id="treatments"><div class="wrap"><div class="flow-editorial"><div class="reveal"><p class="overline">Treatments &amp; therapies</p><h2>Care that fits<br>your needs<span>.</span></h2></div><div class="flow-editorial-copy reveal"><p>Explore clinically guided treatment options with your doctor.</p>${link('/treatments','Explore treatments','btn-text')}</div></div><div class="flow-treatment-grid">${otherServices.filter(s=>s.category==='Treatments').map(s=>`<article class="flow-treatment reveal"><div class="flow-treatment-photo" data-flow-media>${img(s.image,s.alt,'flow-photo')}${illustrative}</div><div class="flow-treatment-copy"><h3>${esc(s.name)}<span>.</span></h3><p>${esc(s.description)}</p><div class="actions">${link('/'+s.slug,'Learn More','btn-outline-light')}${button(s.topic,'Book Consultation',true)}</div></div></article>`).join('')}</div></div></section>`+
-`<section class="flow-longevity" id="longevity"><div class="flow-longevity-frame" data-flow-media>${img('hero-modern.webp','Illustrative couple walking through a sunlit space','flow-photo')}<div class="flow-longevity-copy reveal"><p class="overline">Longevity programmes</p><h2>Live well.<br>For the long run<span>.</span></h2><p>A considered approach to lifestyle, preventive care and long-term health, with medical guidance.</p><div class="actions">${link('/longevity','Explore Programmes','btn-outline')}${button('Longevity programmes','Enquire')}</div></div>${illustrative}</div></section>`+
-`<section class="section wrap flow-doctors" id="doctors"><div class="flow-editorial"><div class="reveal"><p class="overline">Our doctors</p><h2>Expertise you<br>can trust<span>.</span></h2></div><div class="flow-editorial-copy reveal"><p>Meet the people behind your care.</p>${link('/our-doctors','Meet our doctors','btn-text')}</div></div>${doctorCards()}</section>`+finalCTA();
+const lineHeading=(first,second)=>`<h2><span>${first}</span> <span>${second}</span></h2>`;
+const plus=careIcon('M4 12h16M12 4v16');
+function popover(id,label,body){
+ return `<dialog class="care-detail" id="${id}" aria-label="${esc(label)}"><form method="dialog"><button class="close" aria-label="Close details">×</button></form>${body}</dialog>`;
+}
+function screening(){
+ const symbols=['M2 12h5l3-8 4 16 3-8h5',specialties[1][2],'M12 2C9 7 5 11 5 15a7 7 0 1 0 14 0c0-4-4-8-7-13ZM8.5 15q0 3 3 3.5'];
+ return `<section id="assessments" aria-label="Health assessments">
+  <div class="phone-scene">
+   <div class="phone-stage">
+    <div class="handset" aria-hidden="true">
+     ${img('handset.webp','','phone-cutout')}
+     <div class="phone-screen">
+      <div class="phone-cover"><b>The KL <i>Sky</i> Clinic</b></div>
+      <strong>Health assessments</strong>
+      ${assessments.map((s,i)=>`<div class="phone-row">${careIcon(symbols[i])}${s.name}${careIcon('M10 6l6 6-6 6')}</div>`).join('')}
+      <div class="phone-brand">${img('sky-logo.svg','')}</div>
+     </div>
+    </div>
+    <div class="test-options">
+    ${assessments.map((s,i)=>`<a class="test-choice" data-detail="test-${i}" data-story-chapter="${i}" href="/${s.slug}">
+     ${careIcon(symbols[i])}<div><h3>${esc(s.name)}</h3><p>${esc(s.tagline)}</p></div>${plus}
+${i===0?`<svg aria-hidden="true" viewBox="0 0 260 54" class="test-pulse"><path d="M1 32H48q5 0 9-9t9 0l5 9h13l10-28 13 47 10-29 6 10h10q5-20 15-3l3 3h23l5-8 6 8h12l8-23 10 36 8-16 4 3h32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`:''}
+    </a>`).join('')}
+    </div>
+   </div>
+  </div>
+  ${assessments.map((s,i)=>popover('test-'+i,s.name,`<div class="story-inline-photo" data-story-image="${i}">${img(s.image,s.alt)}${illustrative}</div>
+   <div class="detail-copy"><h3>${s.name}</h3><strong>${esc(s.tagline)}</strong><p>${esc(s.description)}</p>
+   <div class="actions">${link('/'+s.slug,'Learn More')}${button(s.topic)}</div>
+   <p class="fine-print">Assessment suitability, exact inclusions and current fees are confirmed by the clinic.</p></div>`)).join('')}
+  <div class="chapter-copy">
+   ${lineHeading('A clearer picture.','Of your health.')}
+   <p>Explore doctor-guided health assessments to better understand your health and discuss the next steps that are right for you.</p>
+   <div class="actions">${link('/health-assessments','Explore assessments','btn-text')}</div>
+  </div>
+ </section>`;
+}
+function treatments(){
+ const options=otherServices.filter(s=>s.category==='Treatments');
+ return `<section class="clinic-grid" id="treatments" aria-label="Treatments and doctors">
+  <div class="clinic-block overview">
+   <div class="mini-brand">${img('sky-logo.svg','')}<span>The KL Sky Clinic<small>Kuala Lumpur, MY</small></span></div>
+   <div><p class="tile-label">Treatments &amp; therapies</p><h2>Care that fits your needs.</h2><p>Explore clinically guided treatment options with your doctor.</p></div>
+   <div class="actions">${link('/treatments','Explore treatments','btn-primary')}</div>
+  </div>
+  ${options.map((s,i)=>`<article class="clinic-block procedure ${s.slug}">
+   <div class="procedure-art" aria-hidden="true">${img('procedure-'+i+'.webp','')}</div>
+   <div><h3>${esc(s.name)}</h3><p>${esc(s.description)}</p></div>
+   <div class="actions">${link('/'+s.slug,'Learn More','btn-text')}${button(s.topic)}</div>
+  </article>`).join('')}
+  <section class="clinic-block team-tile" id="doctors">
+   <div><p class="tile-label">Our doctors</p><h2>Expertise you can trust.</h2><p>Meet the people behind your care.</p></div>
+   <div class="team-list">${doctors.map((d,i)=>`<a href="/our-doctors" data-detail="doctor-${i}">${d.image?img(d.image,''):'<span aria-hidden="true">IA</span>'}${d.name}${plus}</a>`).join('')}</div>
+   <div class="actions">${link('/our-doctors','Meet our doctors','btn-text')}</div>
+  </section>
+  ${doctors.map((d,i)=>popover('doctor-'+i,d.name,`<div class="detail-copy">${d.image?img(d.image,d.alt,'portrait-thumb'):'<small>Official portrait pending</small>'}
+  <h3>${d.name}</h3><strong>${d.focus}</strong><p>${d.credentials}</p>
+  <div class="actions"><button class="btn btn-primary" data-book data-topic="${esc('Consultation with '+d.name)}" data-doctor="${esc(d.name)}">Request consultation <span aria-hidden="true">↗</span></button></div></div>`)).join('')}
+ </section>`;
+}
+const longevityScene=`<section class="passing-scene" id="longevity" aria-label="Longevity programmes">
+ <div class="passing-stage">
+  ${img('offer.webp','','offering')}${img('receive.webp','','receiving')}
+  <div class="chapter-copy">
+   <p class="tile-label">Longevity programmes</p>
+   ${lineHeading('Live well.','For the long run.')}
+   <p>A considered approach to lifestyle, preventive care and long-term health, with medical guidance.</p>
+   <div class="actions">${link('/longevity','Explore Programmes','btn-light')}${button('Longevity programmes','Enquire')}</div>
+  </div>
+ </div></section>`;
+const home=clinicalHero+`<div class="care-journey">${screening()}${treatments()}${longevityScene}
+<section class="chapter-copy closing">
+ ${lineHeading('Your health.','A better understanding.')}
+ <p>Take the next step with a consultation shaped around you.</p>
+ <div class="actions">${button()}<a class="btn btn-text" href="https://wa.me/${clinic.whatsapp}" data-contact>Speak to Our Team ↗</a></div>
+ <p class="fine-print">For urgent medical concerns, seek urgent care or call 999.</p>
+</section></div>`;
 const functional=hero({title:'Functional<br>Consultation',tagline:'Understand your health. Beyond the symptoms.',description:'Personalised, doctor-led care that starts with understanding you.',classname:'hero-functional',secondary:'#understand',small:'Consultations'})+
 `<nav class="page-nav" aria-label="On this page"><div class="wrap"><a href="#understand">Understand</a><a href="#approach">Our approach</a><a href="#experience">Your experience</a><a href="#expertise">Doctors</a><a href="#options">Assessments</a><a href="#faq">FAQs</a></div></nav>
 <section class="section wrap recognition" id="understand"><div class="flow-editorial"><div class="reveal"><h2>Your body is telling you something<span>.</span></h2></div><div class="flow-editorial-copy reveal"><p>Sometimes, the questions you have about your health are more complex than a single symptom. Start by talking through what you have noticed.</p></div></div><div class="concern-grid reveal"><article><h3>Fatigue</h3><p>Changes in your energy, rest or daily wellbeing.</p></article><article><h3>Hormonal changes</h3><p>New concerns through different stages of life.</p></article><article><h3>Digestive discomfort</h3><p>Recurring symptoms that affect your everyday routine.</p></article><article><h3>Metabolic health</h3><p>Questions about blood sugar, cholesterol and other health measures.</p></article></div><div class="text-center">${button()}</div></section>

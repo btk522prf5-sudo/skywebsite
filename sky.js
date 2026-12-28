@@ -150,24 +150,63 @@ window.addEventListener('resize',navSurface)
 reduced.addEventListener('change',navSurface)
 navSurface()
 
-// Keep each reveal independent so stacked content enters as it is read on mobile.
+// Preserve the underlying detail URLs for new tabs and browsers without JS.
+document.querySelectorAll('[data-detail]').forEach(link=>{
+ const detail=document.getElementById(link.dataset.detail)
+ if(!detail?.showModal)return
+ link.setAttribute('aria-haspopup','dialog')
+ link.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+   e.preventDefault()
+   detail.showModal()
+ })
+ detail.addEventListener('click',e=>{
+   if(e.target===detail){
+     const r=detail.getBoundingClientRect()
+     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close()
+   }
+ })
+ // Close the profile before the shared booking listener transfers focus.
+ detail.addEventListener('click',e=>{if(e.target.closest('[data-book]'))detail.close()},true)
+})
+
+// The page scrolls natively. Only the photo and the phone track scroll distance.
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
-  const enter=(trigger,targets,from,stagger=.10)=>{
-    gsap.from(targets,{
-      ...from,opacity:0,stagger,duration:.85,ease:'power3.out',clearProps:'opacity,transform,filter',
-      scrollTrigger:{trigger,start:'top 94%',once:true}
-    })
-  }
-  enter('.care-topics','.care-topics a',{y:12},.055)
-  gsap.from('.care-portrait img',{
-    scale:1.32,transformOrigin:'45% 40%',ease:'power2.out',
-    scrollTrigger:{trigger:'.care-portrait',start:'top 96%',end:'top 22%',scrub:.45}
-  })
-  for(const block of ['.care-opening','.care-invitation']){
-    enter(block,block+' h2 span',{y:24,filter:'blur(9px)'},.145)
-    enter(block+' p:last-of-type',block+' p:last-of-type',{y:14})
-  }
-  document.querySelectorAll('.care-card').forEach((card,i)=>{
-    enter(card,card,{y:28,delay:card.offsetTop===document.querySelector('.care-card').offsetTop?i*.12:0})
-  })
+ const once=(trigger,start='top 88%')=>({trigger,start,once:true})
+ const lift={opacity:0,y:20,duration:.58,ease:'power3.out',clearProps:'opacity,transform'}
+ const sharpen={...lift,filter:'blur(8px)',duration:.54,clearProps:'opacity,transform,filter'}
+ const groups=document.querySelectorAll('.care-opening,.care-invitation,.chapter-copy')
+ for(const block of groups){
+   const title=block.querySelector('h2')
+   const tl=gsap.timeline({scrollTrigger:once(title,'top 85%')})
+   tl.from(title.children,{...sharpen,stagger:.245})
+   if(title.nextElementSibling)tl.from(title.nextElementSibling,lift,.4)
+   const links=block.querySelector('.actions')
+   if(links)tl.from(links,lift,.52)
+ }
+ gsap.from('.care-topics a',{...lift,y:10,stagger:.045,scrollTrigger:once('.care-topics')})
+ gsap.from('.care-portrait img',{
+   scale:1.37,transformOrigin:'45% 40%',ease:'power2.out',
+   scrollTrigger:{trigger:'.care-portrait',start:'top 96%',end:'top 22%',scrub:.38}
+ })
+ document.querySelectorAll('.care-card').forEach((card,i)=>{
+   gsap.from(card,{...lift,y:34,delay:i*.07,scrollTrigger:once(card,'top 94%')})
+ })
+ gsap.from('.handset',{yPercent:10,ease:'power2.out',
+  scrollTrigger:{trigger:'.phone-scene',start:'top 95%',end:'top 27%',scrub:.35}})
+ const wide=matchMedia('(min-width:851px)').matches
+ if(wide){
+   gsap.from(['.test-choice:nth-child(2)','.test-choice:first-child','.test-choice:nth-child(3)'].map($),{
+     ...lift,y:34,stagger:.14,scrollTrigger:once('.phone-stage','top 46%')
+   })
+ }else{
+   document.querySelectorAll('.test-choice').forEach(el=>gsap.from(el,{...lift,scrollTrigger:once(el)}))
+ }
+ document.querySelectorAll('.clinic-block').forEach(block=>{
+   gsap.from(block.children,{...lift,stagger:.09,scrollTrigger:once(block,'top 83%')})
+ })
+ const pass=gsap.timeline({scrollTrigger:once('.passing-stage','top 68%'),defaults:{
+   duration:.96,ease:'power3.out',opacity:0,clearProps:'opacity,transform'
+ }})
+ pass.from('.offering',{xPercent:52},0).from('.receiving',{xPercent:-52},0)
 })

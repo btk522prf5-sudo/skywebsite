@@ -153,7 +153,7 @@ body[data-layout="home"].on-sky .site-header{background:transparent;border-color
 .care-card h3{font-size:clamp(17px,1.44vw,23px);font-weight:600;letter-spacing:-.042em;line-height:1.2}
 .care-card p{font-size:clamp(14px,1vw,16px);margin-top:14px}
 .care-card:is(:hover,:focus-visible){box-shadow:0 12px 34px #36678721}
-.care-invitation{padding:clamp(84px,10vw,162px) 5%;background:linear-gradient(white 78%,var(--flow-paper))}
+.care-invitation{padding:clamp(84px,10vw,162px) 5%;background:white;padding-bottom:clamp(35px,5vw,82px)}
 .care-invitation h2{font-size:clamp(40px,4.6vw,74px)}
 .sky-care .actions{justify-content:center;margin-top:30px}
 @media(prefers-reduced-motion:no-preference){
@@ -190,4 +190,157 @@ body[data-layout="home"].on-sky .site-header{background:transparent;border-color
  .care-card div{margin-bottom:18px}
  .care-card h3{font-size:19px}
  .care-card p{margin-top:8px}
+}
+
+/* Homepage chapters after the cloud descent. */
+.care-journey{background:#fff;color:#132e41;font-family:Manrope,var(--font)}
+.care-journey p{color:#526776;letter-spacing:-.02em;text-wrap:pretty;line-height:1.5}
+.care-journey svg{width:1.3em;height:1.3em;flex:none}
+.care-journey .actions{align-items:center;gap:16px}
+.chapter-copy{padding:clamp(80px,9.5vw,164px) 5% clamp(52px,5vw,92px);margin:auto;text-align:center}
+.chapter-copy h2{font-weight:500;font-size:clamp(40px,4.3vw,74px);letter-spacing:-.063em;line-height:1.07}
+.chapter-copy h2 span{color:inherit;display:block}
+.chapter-copy p:not(.fine-print,.tile-label){max-width:30em;margin:26px auto 0;font-size:clamp(15px,1.21vw,19px);text-wrap:balance}
+.chapter-copy .actions{justify-content:center}
+.care-journey .btn-text{justify-content:center}
+.closing{padding-bottom:clamp(75px,9vw,150px)}
+.closing .fine-print{margin-top:32px}
+
+/* Phone artwork and live HTML display share a single coordinate space. */
+.phone-scene{--stage-height:clamp(530px,45vw,750px);background:linear-gradient(white 50%,#e7f2fa);position:relative}
+.phone-stage{max-width:1650px;height:var(--stage-height);margin:auto;position:relative;overflow:clip}
+.handset{height:100%;aspect-ratio:3/4;position:absolute;left:51%;translate:-50% 0;container-type:inline-size;mask-image:linear-gradient(#000 72%,transparent 99%),linear-gradient(115deg,#000 72%,transparent 89%);mask-composite:intersect;pointer-events:none}
+.phone-cutout{width:100%}
+.phone-screen{
+ position:absolute;left:10.5%;top:12.6%;width:44.8%;height:63%;overflow:hidden;
+ transform-origin:left top;transform:matrix(1,-.17,.226,1,0,0);
+ text-align:center;color:#17354b;font-size:3.2cqw;letter-spacing:-.04em;
+}
+.phone-cover{height:42%;background:center/cover url(/assets/sky/mobile.jpg);padding-top:12%;color:white;font:5.4cqw Instrument,serif;box-shadow:inset 0 7cqw 7cqw -4cqw #17609666}
+.phone-cover b{font-weight:400;text-shadow:0 1px 4px #154a764d}
+.phone-screen strong{display:block;font-size:3.95cqw;letter-spacing:-.055em;margin:1cqw auto 2.3cqw;font-weight:600}
+.phone-row{display:flex;align-items:center;gap:2cqw;text-align:left;padding:1.6cqw;margin:1cqw 3cqw;border-radius:1cqw;background:#edf6fb;font-weight:600}
+.phone-row svg:last-child{margin-left:auto;width:.8em}
+.phone-row svg:first-child{color:#437ba0}
+.phone-brand img{margin:2cqw auto 0;width:8cqw}
+.test-choice{
+ position:absolute;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(10px,1vw,18px);
+ align-items:center;border:1px solid #e6eff6;padding:clamp(14px,1.45vw,25px);
+ border-radius:12px;background:linear-gradient(125deg,#fff,#f9fcff);
+ box-shadow:0 26px 38px -14px #2e57752e,0 8px 18px -12px #345b7524;
+ transition:box-shadow .3s;
+}
+.test-choice:first-child{top:31%;left:8%;width:24%}
+.test-choice:nth-child(2){top:9%;right:14%}
+.test-choice:nth-child(3){top:60%;right:6%}
+.test-choice svg:first-child{color:#266592;width:42px;height:42px;padding:10px;border-radius:50%;background:#e6f3fc}
+.test-choice div+svg{width:18px;color:#437693}
+.test-choice h3{font-weight:600;letter-spacing:-.045em;font-size:clamp(18px,1.42vw,24px)}
+.test-choice p{font-size:clamp(13px,1vw,16px);margin-top:5px}
+.test-choice .test-pulse{grid-column:1/-1;width:100%;height:auto;color:#71a8d1}
+.test-choice:is(:hover,:focus-visible){box-shadow:0 24px 50px -12px #24547941,0 0 0 1px #add3ec}
+.care-detail{margin:auto;max-height:85svh;overscroll-behavior:contain;font-family:Manrope,var(--font)}
+.care-detail::backdrop{background:#102d4380}
+.care-detail .close{z-index:2;background:#fff;color:#143449}
+.care-detail .story-inline-photo{display:block;height:clamp(125px,26svh,260px);border-radius:0}
+.detail-copy{padding:clamp(24px,3vw,42px)}
+.detail-copy h3{margin:10px 0 17px}
+.detail-copy p{margin-top:12px}
+.detail-copy .fine-print{margin-top:24px}
+.portrait-thumb{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:center 28%;margin-bottom:22px}
+html:has(.care-detail[open]){overflow:hidden}
+
+/* Asymmetric 40/60 top row, even lower row. */
+.clinic-grid{
+ display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(12px,1.1vw,19px);
+ width:min(77%,1260px);margin:0 auto clamp(85px,10.5vw,180px);
+}
+.clinic-block{
+ display:flex;position:relative;isolation:isolate;overflow:hidden;
+ flex-direction:column;justify-content:center;align-items:flex-start;
+ border-radius:12px;padding:clamp(28px,2.7vw,46px);min-height:clamp(330px,24.8vw,410px);
+ gap:24px;grid-column:span 5;
+}
+.clinic-block :is(h2,h3){font-size:clamp(26px,2.05vw,36px);font-weight:550;line-height:1.12;text-wrap:balance}
+.clinic-block p{font-size:clamp(14px,1.03vw,16px);margin-top:12px;max-width:24em;color:#425b6a}
+.care-journey .tile-label{margin:0 0 10px;font-size:13px;font-weight:600;color:#2d5268}
+.clinic-block .actions{margin-top:0;gap:10px 16px}
+.clinic-block .btn{font-size:13px;min-height:41px}
+.clinic-block .btn-primary{padding:10px 15px}
+.overview{grid-column:span 4;background:linear-gradient(125deg,#b5d2f1,#d4e7f6);justify-content:space-between}
+.mini-brand{width:100%;display:flex;gap:15px;align-items:center;background:#ffffffeb;border-radius:9px;padding:13px 16px;box-shadow:0 7px 0 -3px #ffffff80,0 15px 28px -12px #24527e33;font-weight:650;letter-spacing:-.035em}
+.mini-brand img{width:60px}
+.mini-brand small{display:block;font-size:12px;font-weight:450;letter-spacing:0;color:#59718a}
+.procedure{padding-right:31%;background:#e8ebf3}
+.procedure-art{position:absolute;z-index:-1;inset:0 0 0 auto;width:34%;mask-image:linear-gradient(90deg,transparent,#000 15%)}
+.procedure-art img{width:100%;height:100%;object-fit:cover}
+.iv-therapy{grid-column:span 6;background:#ebecf3}
+.iv-therapy .procedure-art img{object-fit:contain;height:auto;object-position:50% 0;mask-image:linear-gradient(#000 86%,transparent)}
+.joint-health{background:#e3ebf4}
+.joint-health .procedure-art{width:31%}
+.team-tile{background:#e2f1ee;gap:15px}
+.team-list{display:grid;width:100%;gap:5px}
+.team-list a{display:flex;align-items:center;gap:12px;background:#ffffffdf;border-radius:7px;padding:6px 12px;font-size:14px;font-weight:600;letter-spacing:-.02em}
+.team-list a:hover{background:white;color:var(--brand)}
+.team-list :is(img,span){display:grid;place-items:center;width:33px;height:33px;object-fit:cover;object-position:center 27%;border-radius:50%;color:#23535a;background:#d8efeb;font-size:12px}
+.team-list svg{margin-left:auto;width:16px}
+.team-tile .btn{min-height:36px;padding-block:6px}
+.passing-scene{background:linear-gradient(135deg,#bfd7ee,#e2eef9 60%,#f1f7fb)}
+.passing-stage{min-height:clamp(590px,53vw,990px);position:relative;overflow:clip;display:grid;align-items:center}
+.passing-stage img{position:absolute;pointer-events:none;width:min(38%,760px)}
+.offering{right:0;top:0;mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.receiving{left:0;bottom:0;mask-image:linear-gradient(45deg,transparent 4%,#000 42%)}
+.passing-stage .chapter-copy{padding:0;position:relative;width:43%}
+.passing-stage .chapter-copy p:not(.tile-label){max-width:min(90%,26em)}
+@media(min-width:851px) and (max-width:1250px){
+ .clinic-grid{width:92%}
+ .test-choice:first-child{left:3%;width:26%}
+ .test-choice:nth-child(2){right:6%}
+ .test-choice:nth-child(3){right:3%}
+ .phone-scene{--stage-height:clamp(425px,47vw,555px)}
+ .test-choice svg:first-child{width:35px;height:35px;padding:7px}
+ .test-choice{gap:9px}
+ .test-choice p{max-width:13em}
+ .passing-stage img{width:35%}
+}
+@media(min-width:851px) and (prefers-reduced-motion:no-preference) and (min-height:680px){
+ .phone-scene{height:calc(var(--stage-height) + 10svh)}
+ .phone-stage{position:sticky;top:max(76px,calc(50svh + 34px - var(--stage-height) / 2))}
+}
+@media(max-width:850px){
+ .clinic-grid{width:93%;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .clinic-block{grid-column:span 1;padding:24px}
+ .procedure{padding-right:31%}
+ .procedure .actions{align-items:flex-start;flex-direction:column;gap:2px}
+ .phone-stage{height:auto;padding:0 5% 56px;display:flex;flex-direction:column;align-items:center}
+ .handset{width:clamp(270px,60vw,385px);position:relative;left:0;translate:none;height:auto}
+ .test-options{display:grid;gap:10px;width:min(100%,520px);margin-top:-65px}
+ .test-choice:nth-child(n){position:relative;inset:auto;width:100%;padding:16px}
+ .test-choice .test-pulse{display:none}
+ .test-choice p{margin-top:3px}
+ .passing-stage{min-height:690px}
+ .passing-stage .chapter-copy{width:70%}
+ .passing-stage img{width:min(54%,370px)}
+ .chapter-copy{padding:70px 5% 44px}
+}
+@media(max-width:665px){
+ .clinic-grid{display:flex;flex-direction:column;width:92%}
+ .clinic-block{min-height:295px}
+ .overview{gap:32px}
+ .team-list a{min-height:46px}
+ .chapter-copy h2{font-size:clamp(27px,7.85vw,44px)}
+ .passing-stage .chapter-copy{width:94%}
+ .passing-stage img{width:64%}
+ .passing-stage{min-height:clamp(540px,calc(360px + 70vw),770px)}
+ .passing-stage .actions{gap:10px}
+ .chapter-copy .btn{padding-inline:14px;font-size:13px}
+ .closing{padding-bottom:68px}
+ .care-journey .detail-copy .actions{gap:10px}
+ .detail-copy .btn{width:100%}
+}
+@media(max-width:375px){
+ .passing-stage .btn{padding-inline:10px}
+ .clinic-block{padding-left:18px}
+ .procedure{padding-right:30%}
+ .procedure .btn-primary{padding-inline:10px}
 }
