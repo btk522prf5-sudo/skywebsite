@@ -1,0 +1,73 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Soluna — Daily Essentials</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:var(--paper);transition:color .9s,background .9s;overflow:hidden;touch-action:pan-y}
+main{position:relative;height:100svh;overflow:hidden;background:radial-gradient(ellipse at center,#fff9,transparent 75%);--r:100vw;--w:min(21vw,31svh);--y:47%}
+footer{pointer-events:none}header,footer{position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;z-index:3}
+header{top:4%}footer{bottom:4%;color:white}
+button{color:inherit;background:none;border:none;font:inherit;cursor:pointer}
+strong{font: bold  clamp(32px,4vw,66px) Georgia;letter-spacing:-.075em;position:absolute;left:50%;transform:translateX(-50%)}
+small,footer,header{font:bold 11px Arial;letter-spacing:.15em;text-transform:uppercase}
+header button,dialog button{border:1px solid;border-radius:40px;padding:13px 20px;letter-spacing:0;text-transform:none;font-size:14px}
+#hill{position:absolute;top:49%;width:max(132vw,135svh);aspect-ratio:1;left:50%;transform:translateX(-50%);background:var(--ink);border-radius:100%;transition:background .9s}
+#ring{width:100%;transition-property:rotate,fill!important;fill:var(--accent);font:72px Georgia;letter-spacing:3px}
+#wheel,#ring{transition:rotate .9s cubic-bezier(.65,0,.35,1)}
+#wheel{position:absolute;left:50%;top:calc(var(--y) + var(--r));width:0;height:0}
+.slot{transition:opacity .55s;position:absolute;transform:rotate(var(--a)) translateY(calc(-1 * var(--r)))}
+.jar{position:absolute;width:var(--w);aspect-ratio:1/1.82;left:0;top:0;translate:-50% -50%;padding:0;container-type:inline-size;filter:drop-shadow(0 3vh 1.6vh #33160445);animation:float 5s ease-in-out infinite alternate;animation-delay:var(--delay)}
+@keyframes float{from{transform:translateY(-7px) rotate(-1deg)}to{transform:translateY(7px) rotate(1deg)}}
+.glass,.lid,.label,.neck{position:absolute;display:block}
+.neck{inset:11% 10% 75%;background:linear-gradient(90deg,#2a0b00,#974509,#361400)}
+.glass{inset:17% 0 0;border-radius:26% 26% 11% 11% / 13% 13% 6% 6%;background:linear-gradient(90deg,#200800,#7e3104 7%,#d97c20 18%,#853407 38%,#471500 76%,#9e4308 94%,#290b00);box-shadow:inset 0 2cqw 3cqw #240800,inset 0 -4cqw 3cqw #230700}
+.glass:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 9%,#fff8 16%,transparent 24%),linear-gradient(0deg,#ffb22999,transparent 8%,transparent 93%,#11040088)}
+.lid{inset:0 5% 84%;border-radius:7% / 15%;background:repeating-linear-gradient(90deg,#0001 0 .45cqw,#fff2 .6cqw 1.1cqw),linear-gradient(90deg,#968d7b,#fffbed 22%,#ded7c9 53%,#aaa18e 84%,#e1dace);box-shadow:inset 0 1cqw 1cqw white,inset 0 -1.6cqw 1cqw #635d52,0 1cqw 2cqw #140900}
+.label{inset:27% 0 6%;background:var(--base);color:var(--tone);overflow:hidden;border-radius:50% / 3%;font: bold 13cqw Georgia;letter-spacing:-.07em;padding-top:9cqw}
+.label:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#21000062,transparent 14%,#fff4 23%,transparent 50%,#20000024 84%,#0005 99%)}
+.label svg{width:100%;display:block;margin:6cqw 0 3cqw}
+.label em{display:block;font:normal 10cqw Georgia;letter-spacing:-.05em}
+.label small{font-size:3.7cqw;letter-spacing:.12em}
+#controls{position:absolute;bottom:9%;left:50%;translate:-50%;display:flex;align-items:center;gap:3vw;color:white;text-align:center;white-space:nowrap}
+#controls button{border:1px solid #fff9;border-radius:50%;width:52px;height:52px;font-size:25px}
+#controls button:hover{background:#fff2}
+#name{font:clamp(25px,3vw,48px) Georgia;letter-spacing:-.04em;margin-bottom:6px}
+dialog{border:0;border-radius:22px;padding:34px;background:var(--paper);color:var(--ink);max-width:min(410px,90vw);line-height:1.6}
+dialog::backdrop{background:#160e0a88;backdrop-filter:blur(8px)}
+@media(max-aspect-ratio:1/1){main{--r:125vw;--w:min(38vw,29svh);--y:43%}header small{display:none}strong{position:static;transform:none}#hill{width:max(185vw,120svh);top:46%}#controls{bottom:13%;gap:5vw}footer{font-size:9px}#controls button{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+<header><small>☼ &nbsp; Daily essentials</small><strong>Soluna</strong><button onclick="info.showModal()">Product details ＋</button></header>
+<div id=hill><svg id=ring viewBox="0 0 1200 1200" aria-hidden=true><defs><path id=arc d="M60 600a540 540 0 1 1 1080 0a540 540 0 1 1 -1080 0"/></defs><text><textPath href="#arc" textLength="3392">DAILY ESSENTIALS ✳ SOLUNA ✳ DAILY ESSENTIALS ✳ SOLUNA ✳ DAILY ESSENTIALS ✳ SOLUNA ✳ </textPath></text></svg></div>
+<div id=wheel></div>
+<div id=controls><button aria-label=Previous onclick="step(-1)">←</button><div aria-live=polite><div id=name></div><small id=caption></small></div><button aria-label=Next onclick="step(1)">→</button></div>
+<footer><span id=count></span><span>Sample collection</span></footer>
+</main>
+<dialog id=info><small>Soluna / Sample collection</small><h1 id=title></h1><p id=spec></p><p>This fictional product is a packaging concept. It is unavailable for purchase.</p><button onclick="info.close()">Close ×</button></dialog>
+<script>
+const products=[
+['Vitamin D3','Cholecalciferol','60 softgels','#fff2db','#a53514','#ff9b52'],
+['Omega 3','Fish oil','90 softgels','#e4f3ff','#144472','#74caf5'],
+['Magnesium','Bisglycinate','60 capsules','#f3edff','#503573','#c7a4ff']
+];
+let index=0,busy=false;
+const mod=i=>(i%3+3)%3;
+function add(i){
+ const [name,form,count,base,tone,pop,img]=products[mod(i)],el=document.createElement('div');
+ el.className='slot';el.dataset.i=i;el.style.cssText='--a:'+i*20+'deg;--delay:'+(-mod(i)*1.6)+'s;--base:'+base+';--tone:'+tone;
+ el.innerHTML='<button class="jar" aria-label="'+name+'">'+(img?'<img style="width:100%" src="'+img+'" alt="">':'<span class=neck></span><span class=glass></span><span class=lid></span><span class=label>Soluna<svg viewBox="0 0 100 48"><circle cx="50" cy="24" r="23" fill="'+pop+'"/>'+Array.from({length:12},(_,k)=>'<path d="M-5 '+(18+k*2.7)+' q25 '+(-22+k)+' 55 0 t55 0" fill="none" stroke="'+tone+'" stroke-width="1.45"/>').join('')+'</svg><em>'+name+'</em><small>'+count+'</small></span>')+'</button>';
+ el.onclick=()=>i===index?info.showModal():step(Math.sign(i-index));wheel.append(el)
+}
+function render(){
+ for(let i=index-2;i<=index+2;i++)if(!wheel.querySelector('[data-i="'+i+'"]'))add(i);
+ for(const e of [...wheel.children]){let d=Math.abs(+e.dataset.i-index);if(d>2)e.remove();e.style.opacity=d>1?0:1;e.style.pointerEvents=d>1?"none":"auto";e.firstChild.tabIndex=d>1?-1:0}
+ const [n,f,c,p,b,a]=products[mod(index)];
+ document.body.style.cssText='--paper:'+p+';--ink:'+b+';--accent:'+a;
+ wheel.style.rotate=-20*index+'deg';ring.style.rotate=-10*index+'deg';
+ document.querySelector('#name').textContent=document.querySelector('#title').textContent=n;
+ caption.textContent=c;spec.textContent=f+' · '+c;count.textContent='0'+(mod(index)+1)+' / 03'
+}
+function step(d){if(busy||info.open)return;busy=true;index+=d;render();setTimeout(()=>busy=false,920)}
+onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
+let x;ontouchstart=e=>x=e.touches[0].clientX;ontouchend=e=>{let dx=x-e.changedTouches[0].clientX;if(Math.abs(dx)>40)step(Math.sign(dx))};
+onwheel=e=>{let v=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(v)>22)step(Math.sign(v))};render()
+</script></html>
