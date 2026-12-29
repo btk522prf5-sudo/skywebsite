@@ -1,1 +1,52 @@
-{"cleanUrls":true,"trailingSlash":false,"headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"X-Frame-Options","value":"DENY"}]}],"outputDirectory":"public","buildCommand":"npm run build"}
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ],
+  "outputDirectory": "public",
+  "buildCommand": "npm run build",
+  "redirects": [
+    {
+      "source": "/sky-2",
+      "destination": "/blood-screening",
+      "permanent": false
+    },
+    {
+      "source": "/hormone-panel",
+      "destination": "/hormone-testing",
+      "permanent": false
+    },
+    {
+      "source": "/iron-panel",
+      "destination": "/iron-testing",
+      "permanent": false
+    },
+    {
+      "source": "/functional-consultation",
+      "destination": "/medical-consultation",
+      "permanent": false
+    },
+    {
+      "source": "/metabolic-heart-health",
+      "destination": "/weight-loss-and-nutrition",
+      "permanent": false
+    }
+  ]
+}

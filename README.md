@@ -16,7 +16,7 @@ Official original logo and doctor portraits downloaded from https://skyclinic.co
 - Roland: https://skyclinic.com.my/wp-content/uploads/2023/02/dr-roland-2.png
 - Shashi: https://skyclinic.com.my/wp-content/uploads/2023/05/DrSashi-768x768.jpeg
 
-Published clinic information reviewed: https://skyclinic.com.my/ ; https://skyclinic.com.my/your-body/ ; https://skyclinic.com.my/joint-health/ ; https://skyclinic.com.my/health-and-wellness-for-men/ ; https://skyclinic.com.my/ujiandarah/ ; https://skyclinic.com.my/about-us/. Photos of consultations, labs, lifestyle scenes and treatments are conceptual/generated and visibly identified as illustrative. Doctor bios are paraphrased, using official source where available. Dr Iswaran's portrait and formal credentials remain pending rather than fabricated. Formal credentials, all service names, fees, inclusions, duration, availability and clinical content must be approved by the clinic before public launch. The named screening and longevity programmes are based on clinic-provided context; exact details remain explicitly pending. No outcomes, testimonials, unverified pricing or statistics.
+Service and product copy follows the published pages on https://skyclinic.com.my/ including the clinic team, https://skyclinic.com.my/ujiandarah/, https://skyclinic.com.my/weight-loss-and-nutrition/ and https://skyclinic.com.my/shop/. See content.mjs for the individual URLs. Only the two doctors on the clinic team page are listed. General wellness topics are not sold as tiered packages. The store manages prices and inventory.
 
 ## Marketing & booking
 - All booking actions open an online appointment-request dialog with a selected service and optional doctor. The request continues in WhatsApp to the verified published number. No slot is reserved and no form or patient data is stored on the site. An approved independent online booking URL/backend has not been provided.
@@ -31,7 +31,7 @@ Preview contains SEO metadata, canonical preview URLs, OG tags, schema.org Medic
 Responsive QA: the preview build includes an unlinked, noindex-only `/_responsive-check` developer page that renders same-origin generated HTML in fixed-width preview frames (320, 390 and 900 px). It is omitted when the configured domain is changed from vercel.app. Real-device and mobile browser testing remain recommended before production.
 
 ## Flow design
-The homepage and Functional Consultation landing page now use a photographic, editorial flow: cinematic framed opening, alternating editorial sections, scroll-linked imagery, a sticky assessment visual that crossfades as the service descriptions scroll, and a sticky patient-journey introduction on larger screens. This is an original SKY presentation inspired by the supplied motion reference, not a reproduction of its proprietary layout. All assessment text/CTAs remain in the document, the mobile and reduced-motion layouts display inline images, and each service remains accessible without motion.
+The homepage uses the Kuala Lumpur skyline, animated clinic panels, service details and booking links. The medical consultation page describes the clinic’s blood screening process. Old service addresses redirect to current content through vercel.json.
 
 ## Kuala Lumpur skyline
 
