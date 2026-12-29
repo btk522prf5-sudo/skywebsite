@@ -1,5 +1,5 @@
 uniform sampler2D city, sky, deck, mist, flow;
-uniform float phase, travel, reveal, aspect;
+uniform float phase, travel, reveal, daylight, aspect;
 uniform vec2 pan;
 in vec2 pos;
 out vec4 color;
@@ -28,11 +28,8 @@ void main(){
   float t=fract(phase), s=sin(t*tau), c=cos(t*tau);
   float x=pos.x, y=pos.y;
   float phone=1.-smoothstep(.68,1.4,aspect);
-  // Scroll can clear the view early and keeps the towers visible thereafter.
-  float cycle=fract(t+.75);
-  float opening=smoothstep(.055,.40,cycle)*(1.-smoothstep(.76,1.,cycle));
-  float revealMix=1.-(1.-reveal)*(1.-opening);
-  float cover=1.-revealMix;
+  // Wind is periodic. Only the visitor's slide changes the time of day.
+  float cover=1.-reveal;
   float fly=travel*(.67+.35*travel);
   float base=max(mix(1.03,.79,phone),aspect/(.974*1.777));
   float height=base+.11*travel;
@@ -47,11 +44,11 @@ void main(){
   vec3 air=texture(sky,skyUV).rgb;
   air=mix(air,vec3(.105,.385,.56)+y*vec3(.52,.48,.43),.62);
   air*=.86+.14*smoothstep(0.,.43,y);
-  // The wind starts a quarter cycle into its motion. Lighting starts at noon.
-  float gold=smoothstep(.035,.515,cycle)*(1.-smoothstep(.625,.995,cycle));
-  float sink=smoothstep(.21,.78,cycle);
+  // Stop while the sun is still above the horizon, before the cloud descent.
+  float gold=smoothstep(.035,.515,daylight);
+  float sink=smoothstep(.21,.78,daylight);
   vec2 solar=vec2(.214-.041*phone,.35+.075*phone+(.196+.067*sink)*height-.05*travel);
-  float disk=smoothstep(.30,.46,cycle)*(1.-smoothstep(.62,.78,cycle));
+  float disk=smoothstep(.30,.46,daylight);
   float r=length((pos-solar)*vec2(aspect,1.));
   float halo=glow(r);
   float west=exp(-2.25*abs(x-solar.x));
@@ -84,16 +81,16 @@ void main(){
   float h=y+fly*.78;
   if(h>.15){
     // Seeded, seamless velocity field. Horizontal shear breaks up wispy edges.
-    vec3 n=texture(flow,vec2(u*1.84-t-.43*revealMix,h*1.64+.06*s)).rgb-.5;
-    vec3 f=texture(flow,vec2(u*3.5-t-.75*revealMix,h*3.1+.07*c)+n.xy*.065).rgb-.5;
+    vec3 n=texture(flow,vec2(u*1.84-t-.43*reveal,h*1.64+.06*s)).rgb-.5;
+    vec3 f=texture(flow,vec2(u*3.5-t-.75*reveal,h*3.1+.07*c)+n.xy*.065).rgb-.5;
     vec2 curl=.059*n.xy+.018*f.xy;
     float z=h-.052*phone-.009*pan.y;
-    vec2 p=vec2(u*.79+.10-.21*revealMix, (z-.46-.145*revealMix)*1.98+.5);
+    vec2 p=vec2(u*.79+.10-.21*reveal, (z-.46-.145*reveal)*1.98+.5);
     float back=drift(mist,p+curl,t,vec2(.25,-.036)).r;
-    vec2 q=vec2(.81-.65*u+.13*revealMix,(z-.495-.10*revealMix)*1.57+.5);
+    vec2 q=vec2(.81-.65*u+.13*reveal,(z-.495-.10*reveal)*1.57+.5);
     float middle=drift(mist,q+curl.yx,t+.27,vec2(-.32,-.07)).r;
     float heightNoise=.26*n.z+.045*f.z;
-    float belt=smoothstep(.302,.388,z+heightNoise-.195*revealMix);
+    float belt=smoothstep(.302,.388,z+heightNoise-.195*reveal);
     float thick=cover*cover*(.7+cover*2.1)*belt;
     // Dense atmospheric extinction hides the distant spires at the start.
     col=mix(col,air,smoothstep(.69,1.,cover)*smoothstep(.29,.343,z));
@@ -108,8 +105,8 @@ void main(){
     sun=mix(sun,vec3(1.,.86,.65),gold);
     col=mix(col,vapor,1.-exp(-density));
     // A slender broken stream at mid-facade height drifts across the gap.
-    vec2 ribbon=vec2(fract(1.54*u-t-.19*revealMix+.77),
-                     .49+(z-.554+.045*(u-.5)-.062*revealMix)*3.05);
+    vec2 ribbon=vec2(fract(1.54*u-t-.19*reveal+.77),
+                     .49+(z-.554+.045*(u-.5)-.062*reveal)*3.05);
     ribbon.y+=curl.y*2.+.034*s;
     float wisp=texture(mist,vec2(.08+.86*ribbon.x+curl.x,ribbon.y)).r;
     wisp*=smoothstep(0.,.16,min(ribbon.x,1.-ribbon.x));
@@ -118,12 +115,12 @@ void main(){
     // View over the lower cloud field. Closest fragments move fastest.
     float edge=.81-.274*cover+.02*phone;
     float depth=h-edge+.065*n.y+.022*f.y;
-    vec2 d=vec2(u-.035*revealMix,.47+max(depth,0.)*.90);
+    vec2 d=vec2(u-.035*reveal,.47+max(depth,0.)*.90);
     vec3 floorCloud=drift(deck,d+curl*.23,t+.1,vec2(.082+.11*max(depth,0.),-.018));
     floorCloud=mix(floorCloud,vec3(.88,.94,1.),.17);
     floorCloud=mix(floorCloud,warmCloud(floorCloud,rim),gold);
     col=mix(col,floorCloud,smoothstep(-.086,.095,depth));
-    float front=drift(mist,vec2(.23+.47*u-.23*revealMix,
+    float front=drift(mist,vec2(.23+.47*u-.23*reveal,
       (h+.31*fly-.783+.13*cover)*2.03+.49)+curl*.8,t+.55,vec2(.34,-.058)).r;
     col=mix(col,mix(mix(vec3(.8,.865,.93),vec3(.68,.61,.67),gold),sun,front),1.-exp(-1.45*front));
   }

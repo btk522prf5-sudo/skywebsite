@@ -49,9 +49,9 @@ The preview keeps live transactions, screening registration and food test paymen
 
 ## Golden-hour hero
 
-The 14-second wind and lighting cycle starts in blue daylight. A drifting veil parts automatically, the sun sinks behind the skyline, and the clouds return to daylight. Scrolling sets the minimum reveal and continues into the original white page transition. Pause stops the light and wind together. Reduced motion opens on the still daytime skyline.
+The first viewport of downward scrolling clears the foreground veil and moves the sun from daylight to golden hour. Moving back reverses that transition. The camera holds on the warm city for 0.42 viewport heights before the descent. Only the wind loops independently over 14 seconds. Pause freezes the wind and reduced motion opens on a still daylight view.
 
-The live renderer reads sky.glsl. The non-WebGL video uses the same shader with a clear view of the city. The browser controls the opening veil separately, synced to the video clock. Keep the opening times in sky.glsl and sky.js aligned if retiming the scene.
+The live renderer reads sky.glsl. GSAP supplies one slide position to sky.js for both the shader and the video fallback. The video stays paused and seeks to the corresponding frame. Its 175 frames run from daylight to sunset at 24 fps with a keyframe every eight frames. The CSS mist continues to move over the paused video. Keep frame counts and slide timings aligned between sky.js and tools/render-sky.py.
 
 To regenerate the silent videos, install FFmpeg with libx264 and libvpx, ModernGL, Pillow and NumPy. Run these commands from the project root on a machine with OpenGL 3.3 and EGL on Linux. The website itself needs only the usual Node build.
 
@@ -65,4 +65,4 @@ npm run build
 node qa/golden.mjs
 ```
 
-The second render is a standalone background video with the opening cloud movement included. It is separate from the deployable assets. The Chromium check exercises WebGL, fallback video, automatic reveal, pause, resume, looping and scroll on phone and desktop.
+The second render is a standalone background video with the opening cloud movement included. It is separate from the deployable assets. The Chromium check measures the lighting at fixed scroll positions going forwards and backwards, including a hold with the wind moving, and checks the transition to the next section on phone and desktop.

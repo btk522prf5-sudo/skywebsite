@@ -49,7 +49,7 @@ function careCard(href,title,description,icon){
 }
 const clinicalHero=`<div class="flight" id="home">
 <section class="sky-view" data-sky-hero aria-label="The KL Sky Clinic, Kuala Lumpur">
-<div class="scene" aria-hidden="true"><video muted playsinline loop></video><canvas></canvas></div>
+<div class="scene" aria-hidden="true"><video muted playsinline preload="auto"></video><canvas></canvas></div>
 <div class="intro">
 <h1>The KL <i>Sky</i> Clinic</h1>
 <p>Kuala Lumpur First Lifestyle Clinic</p>

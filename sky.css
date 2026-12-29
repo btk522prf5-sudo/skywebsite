@@ -50,7 +50,7 @@
 .scene canvas{visibility:hidden}
 .scene.fallback:before,.scene.fallback:after{content:'';position:absolute;pointer-events:none;opacity:var(--veil,1);animation-play-state:var(--wind,running)}
 .scene.fallback:before{inset:0;background:inherit;z-index:1;transform:translateY(var(--drop,0%));mask-image:linear-gradient(transparent 10%,#000 32%)}
-.scene.fallback:after{z-index:2;inset:27% -30% 12%;background:url(/assets/sky/mist.webp) center/100% 100% no-repeat;mix-blend-mode:screen;animation:drift 14s infinite linear;animation-play-state:var(--wind,running)}
+.scene.fallback:after{opacity:calc(.36 + .64 * var(--veil,1));z-index:2;inset:27% -30% 12%;background:url(/assets/sky/mist.webp) center/100% 100% no-repeat;mix-blend-mode:screen;animation:drift 14s infinite linear;animation-play-state:var(--wind,running)}
 @keyframes drift{0%,100%{transform:translateX(-14%);filter:brightness(0)}45%{filter:brightness(.42)}99.99%{transform:translateX(17%);filter:brightness(0)}}
 .scene.fallback{overflow:hidden}
 @media(prefers-reduced-motion:reduce){

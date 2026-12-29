@@ -7,27 +7,52 @@ gsap.registerPlugin(ScrollTrigger)
 const asset=path=>'/assets/sky/'+path
 const $=q=>document.querySelector(q)
 const canvas=$('canvas'), scene=$('.scene'), video=$('video'), pause=$('.pause')
-const loopSeconds=14
+const windSeconds=14
+const fps=24, lastFrame=174
+const slide={progress:0}
 const explore=$('.explore')
 const cue=$('.explore span')
 const hero=$('.sky-view')
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
-const uniforms={phase:{value:.25},aspect:{value:1},reveal:{value:reduced.matches?1:0},travel:{value:0},pan:{value:new T.Vector2()}}
+const uniforms={phase:{value:.25},aspect:{value:1},daylight:{value:0},reveal:{value:reduced.matches?1:0},travel:{value:0},pan:{value:new T.Vector2()}}
 let paused=reduced.matches, visible=true, draw, fallback=false, dirty=true
 function sync(){
   scene.style.setProperty('--wind',paused||!visible?'paused':'running')
   pause.classList.toggle('play',paused)
   pause.setAttribute('aria-label',paused?'Play animation':'Pause animation')
-  if(fallback){
-    if(paused||!visible)video.pause()
-    else video.play().catch(error=>{if(error.name==='NotAllowedError'){paused=true;sync()}})
-  }
 }
 pause.onclick=()=>{paused=!paused;sync()}
-reduced.onchange=()=>{paused=reduced.matches;sync();ScrollTrigger.refresh()}
+reduced.onchange=()=>{paused=reduced.matches;sync();syncSlide();ScrollTrigger.refresh()}
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(scene)
 sync()
 
+// A local media URL allows frame-accurate seeking even on servers that ignore
+// byte ranges. Only browsers without WebGL download the short selected clip.
+let pendingClip,clipUrl
+async function loadClip(name){
+  pendingClip?.abort()
+  const request=pendingClip=new AbortController()
+  video.onerror=null
+  video.removeAttribute('src')
+  video.poster=asset(name+'.jpg')
+  video.load()
+  if(clipUrl)URL.revokeObjectURL(clipUrl)
+  const formats=video.canPlayType('video/webm; codecs="vp9"')?['webm','mp4']:['mp4']
+  async function next(){
+    if(request.signal.aborted || !formats.length)return
+    try{
+      const response=await fetch(asset(name+'.'+formats.shift()),{signal:request.signal})
+      if(!response.ok)throw Error('Video unavailable')
+      const data=await response.blob()
+      if(request.signal.aborted)return
+      video.onerror=next
+      video.src=clipUrl=URL.createObjectURL(data)
+    }catch{
+      if(!request.signal.aborted)next()
+    }
+  }
+  await next()
+}
 function resize(){
   const {clientWidth:w,clientHeight:h}=scene
   uniforms.aspect.value=w/h
@@ -35,33 +60,36 @@ function resize(){
     const name=w<h?'mobile':'wide'
     if(video.dataset.size!==name){
       video.dataset.size=name
-      video.poster=asset(name+'.jpg')
-      const webm=video.canPlayType('video/webm; codecs="vp9"')
-      video.src=asset(name+(webm?'.webm':'.mp4'))
-      video.onerror=()=>{video.onerror=null;if(webm)video.src=asset(name+'.mp4')}
-      sync()
+      loadClip(name)
     }
   }
   dirty=true
 }
-// Match the opening in sky.glsl to the media clock, including when paused or seeking.
-function openness(){
-  const cycle=fallback?video.currentTime/loopSeconds:(uniforms.phase.value+.75)%1
-  const rise=T.MathUtils.smoothstep(cycle,.055,.40)
-  const settle=1-T.MathUtils.smoothstep(cycle,.76,1)
-  return 1-(1-uniforms.reveal.value)*(1-rise*settle)
+// Decode at most one seek at a time. A fast swipe replaces the pending
+// target, so a slow decoder never has to replay a queue of older positions.
+let wantedFrame=0,sentFrame=-1
+function seekLight(){
+  if(video.readyState<1 || video.seeking || sentFrame===wantedFrame)return
+  sentFrame=wantedFrame
+  const seconds=wantedFrame/fps
+  if(Math.abs(video.currentTime-seconds)>.5/fps)video.currentTime=seconds
 }
-let lastReveal=-1
-function syncReveal(){
-  const r=openness()
-  if(r===lastReveal)return
-  lastReveal=r
-  setCue(r>=.985)
-  hero.style.setProperty('--contrast',1-r)
+function syncSlide(){
+  const progress=slide.progress
+  const reveal=reduced.matches?1:Math.sin(Math.min(1,progress/.65)*Math.PI/2)
+  const warmth=T.MathUtils.clamp((progress-.21)/.79,0,1)
+  uniforms.reveal.value=reveal
+  uniforms.daylight.value=warmth*lastFrame/(windSeconds*fps)
+  setCue(reduced.matches||progress>=.985)
+  hero.style.setProperty('--contrast',1-reveal)
   if(fallback){
-    scene.style.setProperty('--drop', (r*12)+'%')
-    scene.style.setProperty('--veil',Math.pow(1-r,1.35))
+    wantedFrame=Math.round(warmth*lastFrame)
+    seekLight()
+    scene.style.setProperty('--drop', (reveal*12)+'%')
+    scene.style.setProperty('--veil',Math.pow(1-reveal,1.35))
+    scene.style.opacity=1-uniforms.travel.value
   }
+  if(paused&&draw)draw()
 }
 function useVideo(){
   if(fallback)return
@@ -69,23 +97,10 @@ function useVideo(){
   draw=null
   canvas.hidden=true
   scene.classList.add("fallback")
-  lastReveal=-1
+  video.addEventListener('loadedmetadata',()=>{sentFrame=-1;seekLight()})
+  video.addEventListener('seeked',seekLight)
   resize()
-  syncReveal()
-  video.addEventListener('seeked',syncReveal)
-  if(video.requestVideoFrameCallback){
-    const onFrame=()=>{
-      syncReveal()
-      video.requestVideoFrameCallback(onFrame)
-    }
-    video.requestVideoFrameCallback(onFrame)
-  }else{
-    const onFrame=()=>{
-      syncReveal()
-      if(!video.paused)requestAnimationFrame(onFrame)
-    }
-    video.addEventListener('playing',onFrame)
-  }
+  syncSlide()
 }
 canvas.addEventListener('webglcontextlost',useVideo)
 async function setup(){
@@ -117,7 +132,6 @@ async function setup(){
       renderer.setSize(Math.round(w*ratio),Math.round(h*ratio),false)
       dirty=false
     }
-    syncReveal()
     renderer.render(world,camera)
   }
   draw()
@@ -128,7 +142,7 @@ async function setup(){
     if(draw && dt>=30){
       last=now
       if(visible&&(!paused||dirty)){
-        if(!paused)uniforms.phase.value=(uniforms.phase.value+Math.min(dt,180)/(loopSeconds*1000))%1
+        if(!paused)uniforms.phase.value=(uniforms.phase.value+Math.min(dt,180)/(windSeconds*1000))%1
         slow=dt>65?slow+1:Math.max(0,slow-1)
         if(slow>10 && pixelRatio>.72){
           pixelRatio*=.78
@@ -142,6 +156,7 @@ async function setup(){
   }
   requestAnimationFrame(tick)
 }
+syncSlide()
 new ResizeObserver(resize).observe(scene)
 resize()
 setup().catch(e=>{console.warn(e);useVideo()})
@@ -153,27 +168,25 @@ function setCue(ready){
   if(cue.textContent!==label)cue.textContent=label
 }
 explore.addEventListener('click',event=>{
-  if(!reduced.matches && openness()<.985){
+  if(!reduced.matches && slide.progress<.985){
     event.preventDefault()
     const flight=$('.flight')
     window.scrollTo({top:flight.getBoundingClientRect().top+scrollY+$('.sky-view').offsetHeight*1.03,behavior:'smooth'})
   }
 })
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
- const tl=gsap.timeline({scrollTrigger:{trigger:'.flight',start:'top top',end:'bottom bottom',scrub:.42},defaults:{ease:'none'}})
- const update=()=>{
-   syncReveal()
-   scene.style.opacity=fallback?1-uniforms.travel.value:1
-   if(paused&&draw)draw()
- }
- // Each timeline unit is one small viewport height.
- tl.fromTo(uniforms.reveal,{value:0},{value:1,ease:'sine.out',duration:.82,onUpdate:update},0)
-   .to(uniforms.travel,{value:1,duration:.78,onUpdate:update},1.42)
+ const tl=gsap.timeline({
+   scrollTrigger:{trigger:'.flight',start:'top top',end:'bottom bottom',scrub:.22},
+   defaults:{ease:'none'},onUpdate:syncSlide
+ })
+ // First viewport: sunny reveal, then sunset. The last 0.42 viewport holds
+ // golden hour before descending through the foreground clouds.
+ tl.fromTo(slide,{progress:0},{progress:1,duration:1},0)
+   .to(uniforms.travel,{value:1,duration:.78},1.42)
    .to('.controls',{autoAlpha:0,duration:.10},1.42)
-
    .to('.intro',{autoAlpha:0,y:'-12vh',duration:.30},1.42)
- update()
- return ()=>{uniforms.reveal.value=1;uniforms.travel.value=0;update();dirty=true}
+ syncSlide()
+ return ()=>{slide.progress=0;uniforms.travel.value=0;syncSlide();dirty=true}
 })
 
 // Keep the clinic's shared navigation and booking dialog available throughout.
