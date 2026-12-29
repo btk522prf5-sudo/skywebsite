@@ -1,6 +1,6 @@
 import {buildSync} from 'esbuild';
 import {writeFileSync,mkdirSync,cpSync,copyFileSync,readFileSync,rmSync} from 'node:fs';
-import {clinic,doctors,assessments,otherServices,wellness,journey,faq,products} from './content.mjs';
+import {clinic,doctors,assessments,otherServices,wellness,journey,products,copy,lines,articles,blood,bodyCopy,homeCopy as H,aboutCopy as A,intro,popular,men,women,nutrition,food} from './content.mjs';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const img=(asset,alt,cls='',priority=false)=>`<img class="${cls}" src="/assets/${esc(asset)}" alt="${esc(alt)}" decoding="async" ${priority?'fetchpriority="high"':'loading="lazy"'}>`;
 const illustrative='<span class="image-note">Illustrative image</span>';
@@ -9,7 +9,7 @@ const link=(href,label,kind='btn-outline')=>`<a class="btn ${kind}" href="${esc(
 const nav=[['Consultations','/consultations'],['Health Assessments','/health-assessments'],['Treatments','/treatments'],['Longevity','/longevity'],['Our Doctors','/our-doctors'],['About SKY','/about-sky']];
 const doctorSchema=doctors.map(d=>({'@type':'Person',name:d.name,jobTitle:'Medical doctor',image:clinic.preview+'/assets/'+d.image,worksFor:{'@id':clinic.preview+'/#clinic'}}));
 const medicalClinic={'@type':'MedicalClinic','@id':clinic.preview+'/#clinic',name:clinic.name,url:clinic.official,telephone:clinic.phone,logo:clinic.preview+'/assets/sky-logo.svg',address:{'@type':'PostalAddress',streetAddress:'B1-36-2, Soho Suites KLCC, Jalan Perak',addressLocality:'Kuala Lumpur',postalCode:'50450',addressCountry:'MY'}};
-const allTopics=[...new Set(['General consultation','Health screening',...assessments.map(s=>s.topic),...otherServices.map(s=>s.topic),...wellness.map(s=>s.topic),...doctors.map(d=>'Consultation with '+d.name)])];
+const allTopics=[...new Set(['General consultation','Health screening','Mental Health Consultation',...assessments.map(s=>s.topic),...otherServices.map(s=>s.topic),...wellness.map(s=>s.topic),...doctors.map(d=>'Consultation with '+d.name)])];
 const topicOptions=allTopics.map(t=>`<option>${esc(t)}</option>`).join('');
 const doctorOptions=doctors.map(d=>`<option>${esc(d.name)}</option>`).join('');
 function header(active,topic){
@@ -19,25 +19,21 @@ function footer(){
  return `<footer class="site-footer"><div class="footer-primary wrap"><div><a class="footer-logo" href="/" aria-label="The KL Sky Clinic home">${img('sky-logo.svg','The KL Sky Clinic')}</a><p>${clinic.positioning}</p><p>${clinic.address}</p><a href="tel:+60162823679">${clinic.phone}</a></div><nav aria-label="Footer navigation">${nav.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}<a href="https://skyclinic.com.my/shop/">Wellness Store ↗</a></nav><div class="footer-contact"><a class="btn btn-outline" href="https://wa.me/${clinic.whatsapp}" data-contact>Speak to Our Team ↗</a><a href="https://www.google.com/maps/search/?api=1&query=The+KL+Sky+Clinic+Soho+Suites+KLCC">Get directions ↗</a><a href="https://www.instagram.com/theklskyclinicofficial/">Instagram ↗</a></div></div><div class="footer-legal wrap"><span>© <span id="year">2026</span> RCS Health Services Sdn Bhd.</span><div><a href="https://skyclinic.com.my/privacy-policy/">Privacy</a><a href="https://skyclinic.com.my/terms-of-service/">Terms</a><a href="https://skyclinic.com.my/return-policy/">Return policy</a></div><span>Information is not a substitute for medical advice.</span></div></footer>`;
 }
 function dialog(){
- return `<dialog id="booking-dialog" aria-labelledby="booking-title"><div class="dialog-content"><button class="close" data-close aria-label="Close booking">×</button><p class="overline">Appointment request</p><h2 id="booking-title">Let’s talk about your health.</h2><p>Choose a service and a preferred doctor. Continue to WhatsApp to request an appointment. Our team will confirm availability, fees and next steps.</p><form id="booking-form"><label for="topic">I am interested in</label><select id="topic" name="topic">${topicOptions}</select><label for="doctor">Preferred doctor (optional)</label><select id="doctor" name="doctor"><option>No preference</option>${doctorOptions}</select><button class="btn btn-primary" type="submit">Continue to WhatsApp ↗</button><p class="fine-print">No information is submitted on this website. WhatsApp opens a draft message; you choose whether to send it. Avoid sharing sensitive medical details in your initial enquiry.</p></form></div></dialog>`;
+ return `<dialog id="booking-dialog" aria-labelledby="booking-title"><div class="dialog-content"><button class="close" data-close aria-label="Close booking">×</button><p class="overline">Appointment request</p><h2 id="booking-title">Make Appointment</h2><p>Choose a service and a preferred doctor. Continue to WhatsApp to request an appointment. Our team will confirm availability, fees and next steps.</p><form id="booking-form"><label for="topic">I am interested in</label><select id="topic" name="topic">${topicOptions}</select><label for="doctor">Preferred doctor (optional)</label><select id="doctor" name="doctor"><option>No preference</option>${doctorOptions}</select><button class="btn btn-primary" type="submit">Continue to WhatsApp ↗</button><p class="fine-print">No information is submitted on this website. WhatsApp opens a draft message; you choose whether to send it. Avoid sharing sensitive medical details in your initial enquiry.</p></form></div></dialog>`;
 }
 function shell({title,desc,slug='',active='',topic='General consultation',body,service=false,og='hero.webp'}){
  const url=clinic.preview+(slug?'/'+slug:'/'); const graph=[medicalClinic,{'@type':'WebPage','@id':url+'#page',url,name:title,description:desc,about:{'@id':clinic.preview+'/#clinic'}},...doctorSchema];if(service)graph.push({'@type':'Service',name:topic,description:desc,provider:{'@id':clinic.preview+'/#clinic'},areaServed:{'@type':'City',name:'Kuala Lumpur'},url});
  return `<!doctype html><html lang="en-MY"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f8f5"><meta name="description" content="${esc(desc)}"><meta name="robots" content="noindex,follow"><title>${esc(title)} | The KL Sky Clinic</title><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)} | The KL Sky Clinic"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${clinic.preview}/assets/${og}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/sky-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph})}</script><script defer src="/app.js"></script>${!slug?'<link rel="stylesheet" href="/sky.css"><script defer src="/sky.bundle.js"></script>':''}</head><body data-topic="${esc(topic)}"${!slug?' data-layout="home"':slug==="medical-consultation"?' data-layout="functional"':''}>${header(active,topic)}<main id="main">${body}</main>${footer()}<div class="mobile-book">${button(topic,'Book Consultation')}<a href="https://wa.me/${clinic.whatsapp}" data-contact class="btn btn-outline">WhatsApp <span aria-hidden="true">↗</span></a></div>${dialog()}<noscript><div class="no-script"><a href="https://wa.me/${clinic.whatsapp}">Request an appointment via WhatsApp ↗</a></div></noscript></body></html>`;
 }
-const hero=({title,tagline,description='',image='hero.webp',alt='Illustrative consultation in a premium clinic',topic='General consultation',secondary='/medical-consultation',secondaryLabel='Learn More',small='',classname='',h='h1'})=>`<section class="hero ${classname}"${classname==='hero-functional'?' data-flow-hero':''}><div class="hero-media">${img(image,alt,'',true)}</div><div class="hero-shade"></div><div class="hero-inner wrap"><div class="hero-copy">${small?`<p class="overline">${esc(small)}</p>`:''}<${h}>${title}<span>.</span></${h}><p class="hero-tagline">${esc(tagline)}</p>${description?`<p class="hero-description">${esc(description)}</p>`:''}<div class="actions">${button(topic,'Book Consultation',true)}${link(secondary,secondaryLabel,'btn-outline-light')}</div></div></div>${illustrative}</section>`;
-const finalCTA=(topic='General consultation')=>`<section class="final-cta dark"><div class="narrow reveal"><h2>Your health.<br>A better understanding<span>.</span></h2><p>Request a consultation at Soho Suites KLCC in Kuala Lumpur.</p><div class="actions centered">${button(topic,'Book Consultation',true)}<a class="btn btn-outline-light" href="https://wa.me/${clinic.whatsapp}" data-contact>Speak to Our Team ↗</a></div><p class="fine-print">For urgent medical concerns, seek urgent care or call 999.</p></div></section>`;
+const hero=({title,tagline,description='',image='hero.webp',alt='Illustrative consultation in a premium clinic',topic='General consultation',secondary='/medical-consultation',secondaryLabel='Learn More',small='',classname='',h='h1'})=>`<section class="hero ${classname}"${classname==='hero-functional'?' data-flow-hero':''}><div class="hero-media">${img(image,alt,'',true)}</div><div class="hero-shade"></div><div class="hero-inner wrap"><div class="hero-copy">${small?`<p class="overline">${esc(small)}</p>`:''}<${h}>${title}</${h}><p class="hero-tagline">${esc(tagline)}</p>${description?`<p class="hero-description">${esc(description)}</p>`:''}<div class="actions">${button(topic,'Book Consultation',true)}${link(secondary,secondaryLabel,'btn-outline-light')}</div></div></div>${illustrative}</section>`;
+const finalCTA=(topic='General consultation')=>`<section class="final-cta dark"><div class="narrow reveal"><h2>Be a better and healthier version of you</h2><p>${H[1]}</p><div class="actions centered">${button(topic,'Book Consultation',true)}<a class="btn btn-outline-light" href="https://wa.me/${clinic.whatsapp}" data-contact>Speak to Our Team ↗</a></div><p class="fine-print">For urgent medical concerns, seek urgent care or call 999.</p></div></section>`;
 const heading=(title,desc='',href='',label='Explore all')=>`<div class="section-head reveal"><div><h2>${title}</h2>${desc?`<p>${esc(desc)}</p>`:''}</div>${href?link(href,label,'btn-text'):''}</div>`;
-function assessCards(full=false){
- return `<div class="assessment-grid">${assessments.map((s,i)=>`<article class="assessment-card reveal"><div class="assessment-image">${img(s.image,s.alt)}${illustrative}</div><div class="card-body"><h3>${esc(s.name)}<span>.</span></h3><p class="card-tagline">${esc(s.tagline)}</p><p>${esc(s.description)}</p>${full?`<div class="inclusions"><h4>What to discuss</h4><ul>${s.inclusions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><p class="price">${esc(s.price)}</p>`:''}<div class="actions">${link('/'+s.slug,'Learn More','btn-outline')}${button(s.topic,'Book Consultation')}</div></div></article>`).join('')}</div>`;
+function assessCards(){
+ return `<div class="assessment-grid">${assessments.map((s,i)=>`<article class="assessment-card reveal"><div class="assessment-image">${img(s.image,s.alt)}${illustrative}</div><div class="card-body"><h3>${esc(s.name)}</h3><p class="card-tagline">${esc(s.tagline)}</p><p>${esc(s.description)}</p><div class="actions">${link('/'+s.slug,'Learn More','btn-outline')}${button(s.topic,'Book Consultation')}</div></div></article>`).join('')}</div>`;
 }
-function serviceTile(s){return `<article class="service-tile reveal"><div class="tile-photo">${img(s.image,s.alt)}${illustrative}</div><div class="tile-copy"><h3>${esc(s.name)}<span>.</span></h3><p class="card-tagline">${esc(s.tagline)}</p><p>${esc(s.description)}</p><div class="actions">${link('/'+s.slug,'Learn More','btn-outline')}${button(s.topic,'Book Consultation')}</div></div></article>`}
-function doctorCards(){return `<div class="doctor-grid">${doctors.map(d=>`<article class="doctor-card reveal"><div class="doctor-photo">${img(d.image,d.alt)}</div><div class="doctor-copy"><h3>${esc(d.name)}</h3><p class="doctor-focus">${esc(d.focus)}</p><p class="credential">${esc(d.credentials)}</p><button class="btn btn-text" data-book data-topic="${esc('Consultation with '+d.name)}" data-doctor="${esc(d.name)}">Request consultation ↗</button></div></article>`).join('')}</div>`}
-function faqSection(service){
- const questions=faq.slice()
- if(service)questions[0]=service.question
- return `<section class="section wrap faq-section" id="faq"><div><h2>Frequently asked questions.</h2></div><div class="faq-list">${questions.map(([q,a])=>`<details><summary>${esc(q)}<span aria-hidden="true">+</span></summary><p>${esc(a)}</p></details>`).join('')}<details id="store-products"><summary>What’s in each store product?<span aria-hidden="true">+</span></summary><p>These ingredients come from the clinic’s product listings. Choose a name to view the full listing.</p>${products.map(item=>`<p><a href="https://skyclinic.com.my/product/${item.slug}/"><strong>${esc(item.name)}</strong></a> lists ${esc(item.ingredients)}.</p>`).join('')}<p>Check the current product label and expiry date with the clinic.</p></details></div></section>`}
-function wellnessCards(){return `<div class="programme-grid">${wellness.map(p=>`<article class="programme-card reveal"><h3>${p.name}<span>.</span></h3><p>${esc(p.description)}</p><p class="fine-print"><a href="${p.source}">Clinic information ↗</a></p>${button(p.topic,'Enquire')}</article>`).join('')}</div>`}
+function serviceTile(s){return `<article class="service-tile reveal"><div class="tile-photo">${img(s.image,s.alt)}${illustrative}</div><div class="tile-copy"><h3>${esc(s.name)}</h3><p class="card-tagline">${esc(s.tagline)}</p><p>${esc(s.description)}</p><div class="actions">${link('/'+s.slug,'Learn More','btn-outline')}${button(s.topic,'Book Consultation')}</div></div></article>`}
+function doctorCards(){return `<div class="doctor-grid">${doctors.map(d=>`<article class="doctor-card reveal"><div class="doctor-photo">${img(d.image,d.alt)}</div><div class="doctor-copy"><h3>${esc(d.name)}</h3><p class="credential">${esc(d.credentials)}</p><a class="source-link" href="${d.instagram}">Instagram ↗</a><button class="btn btn-text" data-book data-topic="${esc('Consultation with '+d.name)}" data-doctor="${esc(d.name)}">Request consultation ↗</button></div></article>`).join('')}</div>`}
+function wellnessCards(){return `<div class="programme-grid">${wellness.map(p=>`<article class="programme-card reveal"><h3>${p.name}</h3><p>${esc(p.description)}</p><p class="fine-print"><a href="${p.source}">Learn More ↗</a></p>${button(p.topic,'Enquire')}</article>`).join('')}</div>`}
 /* The homepage is an editorial, progressively enhanced scroll story.
    All service details and links remain usable without animation or JavaScript. */
 const specialties=[
@@ -56,7 +52,7 @@ const clinicalHero=`<div class="flight" id="home">
 <div class="scene" aria-hidden="true"><video muted playsinline loop></video><canvas></canvas></div>
 <div class="intro">
 <h1>The KL <i>Sky</i> Clinic</h1>
-<p>Men’s Health <b></b> Women’s Health <b></b> Wellness</p>
+<p>Men's Health <b></b> Women's Health <b></b> Other Services</p>
 </div>
 <div class="controls">
 <span class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22Q4 14 4 9a8 8 0 0 1 16 0Q20 14 12 22Z"/><circle cx="12" cy="9" r="2.8"/></svg>Kuala Lumpur, MY</span>
@@ -70,20 +66,20 @@ const clinicalHero=`<div class="flight" id="home">
  <div class="care-portrait">${img('morning-run.webp','Illustration of a smiling runner lifting her visor in the morning sun')}</div>
  <div class="care-content">
   <div class="care-opening">
-   <p class="care-label">Welcome to The KL Sky Clinic</p>
-   <h2 id="care-title"><span>Health for the life</span> <span>you want to live.</span></h2>
-   <p>Whether you’re dealing with fatigue, weight changes or digestive symptoms, start with a doctor at our KLCC clinic.</p>
+   <p class="care-label">Your Wellness Doctor</p>
+   <h2 id="care-title"><span>Be a better and</span> <span>healthier version of you</span></h2>
+   <p>${H[1]}</p>
   </div>
   <div class="care-options">
-   ${careCard('medical-consultation','Consultations','Discuss men’s and women’s health, nutrition or mental wellbeing.','M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 10.5h6m-3-3v6')}
-   ${careCard('health-assessments','Health assessments','Explore blood screening, hormone testing and iron assessments.','M2 12h5l3-9 4 18 3-9h5')}
+   ${careCard('medical-consultation','Consultations','Feel better from the inside out','M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 10.5h6m-3-3v6')}
+   ${careCard('health-assessments','Health assessments','A Holistic Approach to Health Assessment','M2 12h5l3-9 4 18 3-9h5')}
   </div>
  </div>
 </div>
 <div class="care-invitation">
-<h2><span>What would you like</span> <span>more energy for?</span></h2>
-<p>If you still feel tired after a full night’s sleep, talk to a doctor about your routine, your symptoms and any recent blood tests.</p>
-<div class="actions">${button()}${link('/medical-consultation','Learn More')}</div>
+<h2><span>Feel better from</span> <span>the inside out</span></h2>
+<p>${H[10]}</p>
+<div class="actions">${button("General consultation",H[2])}${link('/medical-consultation','Learn More')}</div>
 </div>
 </section>`;
 const lineHeading=(first,second)=>`<h2><span>${first}</span> <span>${second}</span></h2>`;
@@ -116,10 +112,10 @@ ${i===0?`<svg aria-hidden="true" viewBox="0 0 260 54" class="test-pulse"><path d
   ${assessments.map((s,i)=>popover('test-'+i,s.name,`<div class="story-inline-photo" data-story-image="${i}">${img(s.image,s.alt)}${illustrative}</div>
    <div class="detail-copy"><h3>${s.name}</h3><strong>${esc(s.tagline)}</strong><p>${esc(s.description)}</p>
    <div class="actions">${link('/'+s.slug,'Learn More')}${button(s.topic)}</div>
-   <p class="fine-print">Contact the clinic for test details and fees.</p></div>`)).join('')}
+   <p class="fine-print">${H[3]}</p></div>`)).join('')}
   <div class="chapter-copy">
-   ${lineHeading('A clearer picture.','Of your health.')}
-   <p>The clinic’s comprehensive blood screening covers over 60 markers. Ask which tests are part of each assessment.</p>
+   ${lineHeading('Stop guessing.','Start testing')}
+   <p>At The KL Sky Clinic, we believe that understanding your health goes beyond just addressing symptoms.</p>
    <div class="actions">${link('/health-assessments','Explore assessments','btn-text')}</div>
   </div>
  </section>`;
@@ -129,7 +125,7 @@ function treatments(){
  return `<section class="clinic-grid" id="treatments" aria-label="Treatments and doctors">
   <div class="clinic-block overview">
    <div class="mini-brand">${img('sky-logo.svg','')}<span>The KL Sky Clinic<small>Kuala Lumpur, MY</small></span></div>
-   <div><p class="tile-label">Treatments &amp; therapies</p><h2>Care that fits your needs.</h2><p>Ask about IV infusions and care for joint pain or stiffness.</p></div>
+   <div><p class="tile-label">Treatments &amp; therapies</p><h2>Your Body</h2><p>We provide a holistic approach to addressing the body, mind and soul.</p></div>
    <div class="actions">${link('/treatments','Explore treatments','btn-primary')}</div>
   </div>
   ${options.map((s,i)=>`<article class="clinic-block procedure ${s.slug}">
@@ -138,12 +134,12 @@ function treatments(){
    <div class="actions">${link('/'+s.slug,'Learn More','btn-text')}${button(s.topic)}</div>
   </article>`).join('')}
   <section class="clinic-block team-tile" id="doctors">
-   <div><p class="tile-label">Our doctors</p><h2>Expertise you can trust.</h2><p>Meet the people behind your care.</p></div>
+   <div><p class="tile-label">Our doctors</p><h2>Your Wellness Doctor</h2><p>The KL Sky Clinic, your holistic lifestyle destination clinic.</p></div>
    <div class="team-list">${doctors.map((d,i)=>`<a href="/our-doctors" data-detail="doctor-${i}">${img(d.image,'')}${d.name}${plus}</a>`).join('')}</div>
    <div class="actions">${link('/our-doctors','Meet our doctors','btn-text')}</div>
   </section>
   ${doctors.map((d,i)=>popover('doctor-'+i,d.name,`<div class="detail-copy">${img(d.image,d.alt,'portrait-thumb')}
-  <h3>${d.name}</h3><strong>${d.focus}</strong><p>${d.credentials}</p>
+  <h3>${d.name}</h3><p>${esc(d.credentials)}</p>
   <div class="actions"><button class="btn btn-primary" data-book data-topic="${esc('Consultation with '+d.name)}" data-doctor="${esc(d.name)}">Request consultation <span aria-hidden="true">↗</span></button></div></div>`)).join('')}
  </section>`;
 }
@@ -152,36 +148,138 @@ const longevityScene=`<section class="passing-scene" id="longevity" aria-label="
   ${img('offer.webp','','offering')}${img('receive.webp','','receiving')}
   <div class="chapter-copy">
    <p class="tile-label">Health and wellness</p>
-   ${lineHeading('Live well.','For the long run.')}
-   <p>Explore blood screening, nutrition analysis and personalised support for weight loss.</p>
+   ${lineHeading('Your Health,','Your Future')}
+   <p>${nutrition[1]}</p>
    <div class="actions">${link('/longevity','Explore services','btn-light')}${button('General consultation','Enquire')}</div>
   </div>
  </div></section>`;
+
+// Source sections use the existing disclosure and editorial styles.
+const para=t=>`<p>${esc(t)}</p>`;
+const prose=rows=>`<div class="prose">${rows.map(t=>t.length<92 && !/[.!?]$/.test(t)?`<p><strong>${esc(t)}</strong></p>`:para(t)).join('')}</div>`;
+const list=rows=>`<ul>${rows.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+const row=(label,body,id='')=>`<details${id?' id="'+id+'"':''}><summary>${esc(label)}<span aria-hidden="true">+</span></summary><div class="answer">${body}</div></details>`;
+const panel=(title,body,id='',sub='')=>`<section class="section wrap faq-section copy-panel"${id?' id="'+id+'"':''}><div><h2>${esc(title)}</h2>${sub}</div><div class="faq-list">${body}</div></section>`;
+const reading=(title,body,id='')=>`<section class="wrap section reading"${id?' id="'+id+'"':''}><h2>${esc(title)}</h2>${body}</section>`;
+const directory=items=>`<div class="directory">${items.map(([name,url])=>`<a href="${esc(url)}">${esc(name)} <span aria-hidden="true">↗</span></a>`).join('')}</div>`;
+const articleLink=k=>[lines(k)[0],'/articles/'+k];
+const services=[['/mens-health',11,18],['/womens-health',18,22],['/treatments',22,38]];
+const expertise=services.map(([url,i,j])=>row(H[i],list(H.slice(i+1,j))+link(url,'Learn More','btn-text'))).join('');
+const drips=[39,46,53,60,67].map(i=>row(H[i],[1,3,5].map(j=>`<h3>${H[i+j]}</h3>${para(H[i+j+1])}`).join('')+button('IV therapy',H[74]))).join('');
+const reviews=[[77,78],[79,83],[84,86],[87,88]].map(([i,j])=>row(H[j],`<blockquote>${H.slice(i,j).map(para).join('')}</blockquote>`)).join('');
+const videos=directory(['cc2EWuFgKH8','DYqnARbUYMU','uJPBynr6D-s','tsVX0SfTkgw','Hl9JRnz_Mg0'].map((id,i)=>[H[92+i*2]+' · '+H[93+i*2],'https://www.youtube.com/watch?v='+id]));
+const explore=directory([['Articles','/articles'],['Shop','/shop'],['Event','/events'],['About Us','/about-sky'],['Psychology And Mental Health Consultation','/mental-health']]);
 const home=clinicalHero+`<div class="care-journey">${screening()}${treatments()}${longevityScene}
+${panel('Consultations',expertise+row(H[38],drips)+row(H[75],para(H[76])+reviews)+row(H[89],para(H[91])+videos)+explore,'directory',para(H[3]))}
 <section class="chapter-copy closing">
- ${lineHeading('Your health.','A better understanding.')}
- <p>Request a consultation at Soho Suites KLCC in Kuala Lumpur.</p>
+ ${lineHeading('Book your','appointment today')}
+ <p>${H[102]}</p>
  <div class="actions">${button()}<a class="btn btn-text" href="https://wa.me/${clinic.whatsapp}" data-contact>Speak to Our Team ↗</a></div>
  <p class="fine-print">For urgent medical concerns, seek urgent care or call 999.</p>
 </section></div>`;
-const functional=hero({title:'Medical<br>Consultation',tagline:'Discuss your symptoms, history and daily habits.',description:'Bring your questions about energy, digestion, weight or hormones.',classname:'hero-functional',secondary:'#understand',small:'Consultations'})+
-`<nav class="page-nav" aria-label="On this page"><div class="wrap"><a href="#understand">Understand</a><a href="#approach">Our approach</a><a href="#experience">Your experience</a><a href="#expertise">Doctors</a><a href="#options">Assessments</a><a href="#faq">FAQs</a></div></nav>
-<section class="section wrap recognition" id="understand"><div class="flow-editorial"><div class="reveal"><h2>Your body is telling you something<span>.</span></h2></div><div class="flow-editorial-copy reveal"><p>Sometimes, the questions you have about your health are more complex than a single symptom. Start by talking through what you have noticed.</p></div></div><div class="concern-grid reveal"><article><h3>Fatigue</h3><p>Tiredness that persists even after a full night’s sleep.</p></article><article><h3>Hormonal changes</h3><p>Changes in your cycle, libido or energy.</p></article><article><h3>Digestive discomfort</h3><p>Reflux, bloating or changes in bowel habits.</p></article><article><h3>Metabolic health</h3><p>Changes in weight, blood sugar or cholesterol.</p></article></div><div class="text-center">${button()}</div></section>
-<section class="feature differentiation dark" id="approach"><div class="feature-media" data-flow-media>${img('screening-modern.webp','Illustrative precision laboratory equipment','flow-photo')}${illustrative}</div><div class="feature-copy reveal"><h2>A deeper understanding of your health<span>.</span></h2><p>We begin with a personalised clinical consultation. Talk about your symptoms and what you want to understand about your health.</p><p>For comprehensive blood screening, the clinic offers a results consultation and a plan covering nutrition and lifestyle.</p>${button('General consultation','Book Consultation',true)}</div></section>
-<section class="section wrap patient-journey" id="experience"><div class="journey-intro reveal"><h2>Blood screening<br>step by step<span>.</span></h2><p>If your doctor recommends blood tests, ask about collection at a nearby lab. The clinic lists more than 70 locations across Malaysia.</p><div class="journey-photo" data-flow-media>${img('hero.webp','Illustrative consultation','flow-photo')}${illustrative}</div></div><ol class="journey-list">${journey.map(([t,d],i)=>`<li class="reveal"><span class="step-number">${String(i+1).padStart(2,'0')}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('')}</ol></section>
-<section class="section soft"><div class="wrap" id="expertise">${heading('Expertise you can trust<span>.</span>','Doctor-led care grounded in individual clinical needs.','/our-doctors','Meet our doctors')}${doctorCards()}</div></section>
-<section class="section wrap" id="options">${heading('Find the right assessment for you<span>.</span>','Discuss your priorities with our team. Your doctor can help determine whether an assessment is appropriate.')}${assessCards(true)}<p class="fine-print after-note">Contact the clinic to discuss which tests are suitable for you.</p></section>`+faqSection()+finalCTA();
-const groupPage=(name,desc,list,visual,active,topic)=>hero({title:esc(name),tagline:desc,image:visual,alt:'Illustrative healthcare imagery',topic,secondary:'#services',secondaryLabel:'Explore services',classname:'hero-short'})+`<section class="section wrap" id="services">${name==='Consultations'?'<div class="featured-functional reveal"><div><h2>Medical Consultation<span>.</span></h2><p>Discuss your symptoms, history and daily habits.</p><div class="actions">'+link('/medical-consultation','Learn More','btn-outline')+button()+'</div></div><div class="feature-mini-img">'+img('hero.webp','Illustrative clinical consultation')+illustrative+'</div></div>':''}${heading('Explore '+esc(name.toLowerCase())+'<span>.</span>')}${name==='Health Assessments'?assessCards(true):`<div class="tile-grid">${list.map(serviceTile).join('')}</div>`}</section>`+finalCTA(topic);
-function detail(s,category){
- const isAssessment=category==='Health Assessments'; const groupSlug=category==='Health Assessments'?'health-assessments':category==='Treatments'?'treatments':'consultations';
- return hero({title:esc(s.name),tagline:s.tagline,description:s.description,topic:s.topic,image:s.image,alt:s.alt,secondary:'#details',small:category,classname:'hero-short'})+
- `<section class="section wrap detail-layout" id="details"><div><h2>${isAssessment?'Understand your options':'A personalised approach'}<span>.</span></h2><p>${esc(s.detail)}</p><p>${esc(s.advice)}</p><div class="actions">${button(s.topic)}${link('/'+groupSlug,'All '+category.toLowerCase(),'btn-outline')}</div></div><div class="detail-info"><h3>${isAssessment?'Tests to discuss':'What to discuss'}</h3><ul>${(isAssessment?s.inclusions:s.areas).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="price">${isAssessment?esc(s.price):'Ask the clinic for fees and available times.'}</p>${s.source?`<a class="source-link" href="${esc(s.source)}">More from The KL Sky Clinic ↗</a>`:''}</div></section>`+faqSection(s)+finalCTA(s.topic);
+
+const storeList=products.map(k=>`<p><a href="${copy[k].url}"><strong>${esc(lines(k)[0])}</strong> ↗</a></p>`).join('');
+const faqSection=()=>panel(food[0],row(food[3],para(food[4])+para(food[5]))+
+ row(food[7],prose(food.slice(8,14)))+row(food[14],prose(food.slice(15,24))+link('/gut-health',food[0],'btn-text'))+
+ row('Shop',storeList+link('/shop','Learn More','btn-text'),'store-products'),'faq');
+const functional=hero({title:'Consultations',tagline:intro[11],description:H[1],classname:'hero-functional',secondary:'#understand',small:clinic.name})+
+`<nav class="page-nav" aria-label="On this page"><div class="wrap"><a href="#understand">Your Body</a><a href="#approach">About Us</a><a href="#experience">Ujian Darah</a><a href="#expertise">Doctors</a><a href="#options">Assessments</a><a href="#faq">FAQs</a></div></nav>
+<section class="section wrap recognition" id="understand"><div class="flow-editorial"><div class="reveal"><h2>Your Body</h2></div><div class="flow-editorial-copy reveal">${para(H[10])}</div></div>
+<div class="concern-grid reveal">${[2,8,11,17].map(i=>`<article><h3>${bodyCopy[i]}</h3>${para(bodyCopy[i+1])}</article>`).join('')}</div><div class="text-center">${button()}</div></section>
+<section class="feature differentiation dark" id="approach"><div class="feature-media" data-flow-media>${img('screening-modern.webp','Illustrative precision laboratory equipment','flow-photo')}${illustrative}</div><div class="feature-copy reveal"><h2>About Us</h2>${para(A[1])}${button('General consultation','Book Consultation',true)}</div></section>
+<section class="section wrap patient-journey" lang="ms" id="experience"><div class="journey-intro reveal"><h2>${blood[30]}</h2>${para(blood[12])}<div class="journey-photo" data-flow-media>${img('hero.webp','Illustrative consultation','flow-photo')}${illustrative}</div></div><ol class="journey-list">${journey.map(([t,d],i)=>`<li class="reveal"><span class="step-number">0${i+1}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('')}</ol></section>
+<section class="section soft"><div class="wrap" id="expertise">${heading('Our Doctors','','/our-doctors','Meet our doctors')}${doctorCards()}</div></section>
+<section class="section wrap" id="options">${heading(H[23])}${assessCards()}</section>`+faqSection()+finalCTA();
+
+const serviceRows=(data,topic)=>panel(data[0],data.slice(2).map((t,i)=>i%3?'':row(t,para(data[i+3])+button(topic,data[i+4]))).join(''),'',para(data[1]));
+const articleRows=(keys)=>directory(keys.map(articleLink));
+const articleBody=k=>reading(lines(k)[0],prose(lines(k).slice(1))+link(copy[k].url,clinic.name,'btn-text'));
+const moreMen=lines('menv2');
+const menLinks=moreMen.slice(1).concat(lines('testosterone')).map(text=>{
+ const article=articles.find(key=>lines(key)[0]===text);
+ return article?directory([articleLink(article)]):para(text);
+}).join('');
+const menArticles=[18,21,24,27].map(i=>{
+ const key=articles.find(k=>lines(k)[0]===men[i]);
+ if(!key)throw Error(men[i]);
+ return row(men[i],para(men[i+1])+link('/articles/'+key,men[i+2],'btn-text'));
+}).join('');
+const menPage=serviceRows(men.slice(0,17),'Men’s health')+panel(men[17],menArticles)+
+ reading(moreMen[0],menLinks);
+const womenPage=serviceRows(women,'Women’s health')+panel(men[17],articleRows(articles.filter(k=>/women|female|pcos|estrogen|nurturing-fertility/.test(k))));
+const bloodPage=`<div lang="ms">${reading(blood.slice(0,2).join(' '),para(blood.slice(2,4).join(' '))+link(copy.ujiandarah.url+'#contact',blood[4])+
+ prose([blood[5]])+list(blood.slice(6,10))+para(blood[10]))}
+ ${panel(blood[11],row(blood[13],prose(blood.slice(14,25)))+row(blood[25],list(blood.slice(26,30)))+
+ row(blood[30],prose(blood.slice(31,37)))+row(blood[37],list(blood.slice(38,42)))+row(blood[42],prose(blood.slice(43,51))),'',para(blood[12]))}
+ ${reading(blood[51],prose(blood.slice(52,58))+link(copy.ujiandarah.url+'#contact',blood[58]))}</div>`;
+const foodURL=copy.foodintolerancetest.url+'#fluentform_22';
+const gutPage=reading(food[0],para(food[1])+link(foodURL,food[2])+prose(food.slice(3,6))+directory([[food[6],'https://www.youtube.com/watch?v=CwP9bEWyhDw']]))+
+ panel(food[7],row(food[8],para(food[9]))+row(food[10],para(food[11]))+row(food[12],para(food[13]))+row(food[14],prose(food.slice(15,24)))+row(food[24],prose(food.slice(25,31))))+
+ panel(food[34],[35,37,39].map(i=>row(food[i],para(food[i+1]))).join(''),'',para('The clinic has not specified these times. Confirm preparation and turnaround with the clinic.'))+
+ reading(food[31],para(food[32])+prose(food.slice(41))+link(foodURL,food[33]));
+const detailSections={
+ 'mens-health':menPage,'womens-health':womenPage,'weight-loss-and-nutrition':serviceRows(nutrition,'Weight loss and nutrition'),
+ 'gut-health':gutPage,'blood-screening':bloodPage,'iv-therapy':panel(H[38],drips),
+ 'joint-health':reading(bodyCopy[29],para(bodyCopy[30]))
+};
+function detail(s){
+ const group=s.category||'Health Assessments';
+ return hero({title:esc(s.name),tagline:s.tagline,description:s.description,topic:s.topic,image:s.image,alt:s.alt,secondary:'#details',small:group,classname:'hero-short'})+
+ `<div id="details">${detailSections[s.slug]||''}${s.article?articleBody(s.article):''}</div>`+
+ panel('Articles',directory([['Articles','/articles'],['All '+group.toLowerCase(),nav.find(([n])=>n===group)[1]],['Shop','/shop']]))+finalCTA(s.topic);
 }
-const longevity=hero({title:'Health &amp;<br>Wellness',tagline:'Live well. For the long run.',description:'Discuss blood screening, weight management and nutrition with your doctor.',image:'hero-modern.webp',alt:'Illustrative couple in a bright contemporary space',topic:'General consultation',secondary:'#programmes',secondaryLabel:'Explore services',classname:'hero-short'})+`<section class="section wrap" id="programmes">${heading('Find your starting point<span>.</span>','Choose the service you’d like to discuss with the clinic.')}${wellnessCards()}<p class="fine-print after-note">Contact the clinic for current fees and appointments.</p></section>`+finalCTA();
-const doctorPage=`<section class="simple-hero"><div class="wrap"><h1>Expertise you can trust<span>.</span></h1><p>Meet the doctors behind The KL Sky Clinic.</p></div></section><section class="section wrap">${doctorCards()}<p class="fine-print after-note">For current schedules and appointment availability, contact the clinic. You can request a preferred doctor when you book.</p><a class="btn btn-text" href="https://skyclinic.com.my/about-us/">Original doctor profiles ↗</a></section>`+finalCTA();
-const about=`<section class="simple-hero"><div class="wrap"><p class="overline">${clinic.positioning}</p><h1>About SKY<span>.</span></h1><p>Lifestyle medicine, screening and preventive care at Soho Suites KLCC.</p></div></section><section class="feature"><div class="feature-media">${img('hero-modern.webp','Illustrative Kuala Lumpur lifestyle scene')}${illustrative}</div><div class="feature-copy"><h2>Healthcare, centred on you<span>.</span></h2><p>Our doctors see patients for men’s and women’s health, weight management, nutrition and mental health consultations. You can also ask about blood screening, DNA testing and allergy assessment.</p><p>Visit us at ${clinic.address}.</p><div class="actions">${link('/our-doctors','Our Doctors')}${button()}</div></div></section>`+finalCTA();
-const pages=[{slug:'',title:'Health Screening & Wellness',desc:'Explore consultations, blood screening, nutrition and treatments at The KL Sky Clinic in Kuala Lumpur.',body:home,og:'sky/wide.jpg'},{slug:'medical-consultation',title:'Medical Consultation in Kuala Lumpur',desc:'Understand your health beyond the symptoms with a personalised doctor-led medical consultation at The KL Sky Clinic.',active:'/consultations',body:functional,service:true},{slug:'consultations',title:'Consultations',desc:'Discover medical consultations, men’s health, women’s health and other clinical consultations.',active:'/consultations',body:groupPage('Consultations','Men’s and women’s health, nutrition, digestion and mental wellbeing.',otherServices.filter(s=>s.category==='Consultations'),'hero.webp','/consultations','General consultation')},{slug:'health-assessments',title:'Health Assessments',desc:'Explore blood screening, hormone tests and iron testing at The KL Sky Clinic.',active:'/health-assessments',topic:'Health screening',og:'screening-modern.webp',body:groupPage('Health Assessments','Blood screening, hormone testing and iron assessment.',assessments,'screening-modern.webp','/health-assessments','Health screening'),service:true},{slug:'treatments',title:'Treatments & Therapies',desc:'Discuss treatment options, including IV therapy and joint health care, with the clinic.',active:'/treatments',body:groupPage('Treatments','IV infusions and joint care after a medical assessment.',otherServices.filter(s=>s.category==='Treatments'),'iv-therapy.webp','/treatments','General consultation')},{slug:'longevity',title:'Health and Wellness',desc:'Explore blood screening, nutrition analysis and weight loss support at The KL Sky Clinic.',active:'/longevity',topic:'General consultation',og:'hero-modern.webp',body:longevity},{slug:'our-doctors',title:'Our Doctors',desc:'Meet the medical team at The KL Sky Clinic in Kuala Lumpur.',active:'/our-doctors',body:doctorPage},{slug:'about-sky',title:'About SKY',desc:'Learn about The KL Sky Clinic, its lifestyle healthcare approach and location in Kuala Lumpur.',active:'/about-sky',body:about},...assessments.map(s=>({slug:s.slug,title:s.name+' in Kuala Lumpur',desc:s.description,active:'/health-assessments',topic:s.topic,og:s.image,body:detail(s,'Health Assessments'),service:true})),...otherServices.map(s=>({slug:s.slug,title:s.name+' in Kuala Lumpur',desc:s.description,active:s.category==='Treatments'?'/treatments':'/consultations',topic:s.topic,og:s.image,body:detail(s,s.category),service:true}))];
-for(const p of pages)writeFileSync((p.slug||'index')+'.html',shell(p));
+const consultationRoutes=['/mens-health','/womens-health','/treatments','/weight-loss-and-nutrition','/mental-health'];
+const consultationCopy=panel(intro[10],consultationRoutes.map((url,i)=>row(intro[12+i*3],para(intro[13+i*3])+link(url,intro[14+i*3],'btn-text'))).join(''));
+const groupPage=(name,desc,visual,topic='General consultation')=>hero({title:esc(name),tagline:desc,image:visual,alt:'Illustrative healthcare imagery',topic,secondary:'#services',secondaryLabel:'Explore services',classname:'hero-short'})+
+ `<section class="section wrap" id="services">${name==='Consultations'?`<div class="featured-functional reveal"><div><h2>${intro[10]}</h2>${para(intro[11])}<div class="actions">${link('/medical-consultation','Learn More')}${button()}</div></div><div class="feature-mini-img">${img('hero.webp','Illustrative clinical consultation')}${illustrative}</div></div>`:''}
+ ${name==='Health Assessments'?assessCards():`<div class="tile-grid">${otherServices.filter(s=>s.category===name).map(serviceTile).join('')}</div>`}</section>`+
+ (name==='Consultations'?consultationCopy:name==='Treatments'?serviceRows(bodyCopy,'General consultation')+panel(H[38],drips):panel(H[23],articleRows(articles.filter(k=>/test|screening/.test(k)))))+finalCTA(topic);
+const longevity=hero({title:'Health &amp;<br>Wellness',tagline:intro[11],description:nutrition[1],image:'hero-modern.webp',alt:'Illustrative couple in a bright contemporary space',secondary:'#programmes',secondaryLabel:'Explore services',classname:'hero-short'})+
+ `<section class="section wrap" id="programmes">${heading(popular[0])}${wellnessCards()}</section>`+
+ panel(clinic.positioning,['/blood-screening','/mens-health','/womens-health'].map((url,i)=>row(popular[1+i*3],para(popular[2+i*3])+link(url,popular[3+i*3],'btn-text'))).join(''))+finalCTA();
+const simple=(title,desc='')=>`<section class="simple-hero"><div class="wrap"><h1>${esc(title)}</h1>${desc?para(desc):''}</div></section>`;
+const doctorPage=simple('Our Doctors',A[1])+`<section class="section wrap">${doctorCards()}<a class="btn btn-text" href="https://skyclinic.com.my/about-us/">Original doctor profiles ↗</a></section>`+finalCTA();
+const about=simple(A[0],A[1])+`<section class="feature"><div class="feature-media">${img('hero-modern.webp','Illustrative Kuala Lumpur lifestyle scene')}${illustrative}</div><div class="feature-copy"><h2>${A[8]}</h2>${para(A[9])}<div class="actions">${link('/our-doctors','Our Doctors')}${button()}</div></div></section>`+
+ reading(clinic.name,prose(A.slice(10)))+`<section class="section wrap">${doctorCards()}</section>`+
+ panel(clinic.positioning,directory(lines('front-page').slice(1).map((name,i)=>[name,consultationRoutes[i]]))+
+ directory([['Telegram','https://t.me/theklskyclinic'],['Tiktok','https://www.tiktok.com/@klskyclinic'],['Facebook','https://www.facebook.com/theklskyclinicofficial/'],['Instagram','https://www.instagram.com/theklskyclinicofficial/'],['Youtube','https://www.youtube.com/@theklskyclinic'],['Event','https://linktr.ee/DrRolandVictorMD']]))+
+ panel(popular[10],reviews)+panel('Videos',videos)+finalCTA();
+const mentalTitle=lines('psychology-and-mental-health-consultation')[0];
+const mental=simple(mentalTitle)+reading(intro[24],para(intro[25])+button('Mental Health Consultation','Make Appointment'))+finalCTA('Mental Health Consultation');
+const shop=simple('Shop',lines('shop')[1])+panel('Shop',products.map(k=>{
+ const data=lines(k);
+ return row(data[0],para('Published listing · '+data[1]+' · '+lines('shop')[3])+para('Store status when published · '+data[2])+prose(data.slice(3,-2))+
+   directory([[data.at(-2)+' · '+data.at(-1),copy[k].url]]),k);
+}).join(''),'listings',para('These are the original store listings. Some expiry dates have passed. Confirm the current batch, expiry, price and availability with the clinic before purchasing.')+link(copy.shop.url,'Shop','btn-text'));
+const events=simple('Event archive')+panel('2024',Object.entries({'workshop':'Workshop','kuala-lumpur':'Kuala Lumpur','kota-bharu':'Kota Bharu','kedah':'Kedah','sabah':'Sabah','johor':'Johor','kucing':'Kuching'}).map(([k,n])=>row(n,prose(lines(k))+link(copy[k].url,'Read More','btn-text'))).join(''));
+const policies=['privacy-policy','terms-of-service','return-policy'];
+const articleIndex=simple('Articles')+panel(clinic.name,articleRows(articles))+panel('Event',directory([['Event archive','/events'],...policies.map(k=>[lines(k)[0],'/'+k])]));
+const page=(slug,title,desc,body,options={})=>({slug,title,desc,body,active:'/'+slug,...options});
+const pages=[
+ page('','The KL Sky Clinic - KL Premier Holistic Clinic',H[1],home,{og:'sky/wide.jpg'}),
+ page('medical-consultation','Consultations',intro[11],functional,{active:'/consultations',service:true}),
+ page('consultations','Consultations',H[10],groupPage('Consultations',intro[11],'hero.webp')),
+ page('health-assessments','Health Assessments',popular[2],groupPage('Health Assessments',H[23],'screening-modern.webp','Health screening'),{topic:'Health screening',og:'screening-modern.webp',service:true}),
+ page('treatments','Treatments',bodyCopy[1],groupPage('Treatments',bodyCopy[0],'iv-therapy.webp')),
+ page('longevity','Health and Wellness',nutrition[1],longevity,{og:'hero-modern.webp'}),
+ page('our-doctors','Our Doctors',A[1],doctorPage),
+ page('about-sky',A[0],A[1],about),
+ page('mental-health',mentalTitle,intro[25],mental,{topic:'Mental Health Consultation',active:'/consultations'}),
+ page('shop','Shop',lines('shop')[1],shop),
+ page('events','Event archive',lines('workshop')[0],events),
+ page('articles','Articles',H[1],articleIndex),
+ ...policies.map(k=>page(k,lines(k)[0],lines(k)[1],simple(lines(k)[0])+`<article class="wrap section reading">${prose(lines(k).slice(1))}${link(copy[k].url,clinic.name,'btn-text')}</article>`)),
+ ...[...assessments,...otherServices].map(s=>page(s.slug,s.name,s.description,detail(s),{active:s.category?'/'+s.category.toLowerCase():'/health-assessments',topic:s.topic,og:s.image,service:true})),
+ ...articles.map((k,i)=>page('articles/'+k,lines(k)[0],lines(k)[1],simple(lines(k)[0])+
+  `<article class="wrap section reading">${prose(lines(k).slice(1))}${link(copy[k].url,clinic.name,'btn-text')}${directory([['Articles','/articles'],...articles.slice(Math.max(i-1,0),i+2).filter(key=>key!==k).map(articleLink)])}</article>`))
+];
+mkdirSync('public/articles',{recursive:true});
+for(const p of pages){
+ const path=(p.slug||'index')+'.html';
+ const html=shell(p);
+ if(!p.slug.includes('/'))writeFileSync(path,html);
+ writeFileSync('public/'+path,html);
+}
 writeFileSync('robots.txt','User-agent: *\nAllow: /\nSitemap: '+clinic.preview+'/sitemap.xml\n');
 writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.map(p=>'<url><loc>'+clinic.preview+(p.slug?'/'+p.slug:'/')+'</loc></url>').join('')+'</urlset>\n');
 buildSync({entryPoints:['sky.js'],bundle:true,minify:true,loader:{'.glsl':'text'},outfile:'sky.bundle.js'});
@@ -190,7 +288,6 @@ mkdirSync('public',{recursive:true});
 for(const {source} of JSON.parse(readFileSync('vercel.json','utf8')).redirects){
  if(/^\/[a-z0-9-]+$/.test(source))rmSync('public'+source+'.html',{force:true});
 }
-for(const page of pages)copyFileSync((page.slug||'index')+'.html','public/'+(page.slug||'index')+'.html');
 for(const file of ['styles.css','app.js','sky.css','sky.bundle.js','robots.txt','sitemap.xml'])copyFileSync(file,'public/'+file);
 cpSync('assets','public/assets',{recursive:true});
 if(clinic.preview.endsWith('.vercel.app'))copyFileSync('qa/responsive.html','public/_responsive-check.html');

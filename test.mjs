@@ -8,7 +8,7 @@ for(const {source,destination} of retired){
  assert(existsSync(destination.slice(1)+'.html'),'missing redirect destination '+destination);
  assert(!existsSync('public'+source+'.html'),'obsolete static file '+source);
 }
-const pages=readdirSync('.').filter(f=>f.endsWith('.html'));
+const pages=readdirSync('public',{recursive:true}).filter(f=>f.endsWith('.html')&&!f.startsWith('_')).map(f=>'public/'+f);
 for(const file of pages){
  const html=readFileSync(file,'utf8');
  for(const {source} of retired)assert(!html.includes(source),file+' links to retired route');
@@ -18,7 +18,7 @@ for(const file of pages){
  if(html.includes('id="store-products"'))assert.deepEqual(store.sort(),['andro-plus','cardiberry','ecosenna','nattogutt','somaplus']);
  assert.equal((html.match(/<h1\b/g)||[]).length,1,file+' single h1');
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,file+' duplicate ids');
- for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const href=m[1];if(href.startsWith('#'))assert(ids.includes(href.slice(1)),file+' anchor '+href);if(href.startsWith('/')&&!href.startsWith('//')){const path=href.split(/[?#]/)[0].slice(1)||'index.html';assert(existsSync(path)||existsSync(path+'.html'),file+' missing '+path)}}
+ for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const href=m[1];if(href.startsWith('#'))assert(ids.includes(href.slice(1)),file+' anchor '+href);if(href.startsWith('/')&&!href.startsWith('//')){const path=href.split(/[?#]/)[0].slice(1)||'index.html';assert(existsSync(path)||existsSync('public/'+path+'.html'),file+' missing '+path)}}
  const schema=html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);assert(schema,file+' schema');JSON.parse(schema[1]);
  assert(html.includes('meta name="description"'));assert(html.includes('name="robots" content="noindex,follow"'));
  for(const x of html.matchAll(/data-topic="([^"]+)"/g))assert(html.includes('<option>'+x[1]+'</option>'),file+' invalid booking topic '+x[1]);

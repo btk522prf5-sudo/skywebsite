@@ -177,3 +177,30 @@ body[data-layout="functional"] .patient-journey{padding-block:clamp(70px,10vw,13
 @media(min-width:681px){
  .doctor-grid:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));max-width:840px;margin-inline:auto}
 }
+
+/* Original clinic copy uses the existing editorial and disclosure styles. */
+.reading{max-width:760px;margin-inline:auto}
+.reading,.copy-panel,.simple-hero,.hero-copy,.doctor-copy,.service-tile,.assessment-card{overflow-wrap:anywhere;min-width:0}
+.reading h2,.copy-panel h2{font-size:clamp(2rem,3.6vw,3.8rem);text-wrap:balance}
+.reading h2,.copy-panel h2,.copy-panel h3{margin-bottom:1rem}
+.reading p,.reading li,.copy-panel p,.copy-panel li,.doctor-copy p.credential{line-height:1.7}
+.reading p,.reading ul,.copy-panel p,.copy-panel ul{margin-bottom:1.1rem}
+.reading ul,.copy-panel ul{padding-left:1.2em}
+.copy-panel li+li{margin-top:.55em}
+.copy-panel>div{min-width:0}
+.copy-panel .faq-list .answer p{padding:0}
+.copy-panel .answer{padding-bottom:1.4em}
+.copy-panel blockquote{margin:0}
+.copy-panel h3{font-size:1.1rem;letter-spacing:-.02em}
+.copy-panel details[open] details:not([open])>summary span{transform:none}
+.copy-panel details details{margin-left:1em}
+.copy-panel summary{line-height:1.45}
+.directory a{display:flex;justify-content:space-between;gap:1em;padding:1.25rem 0;border-bottom:1px solid var(--line);font-weight:550}
+.directory a:hover,.copy-panel a:not(.btn):hover{text-decoration:underline}
+.directory a span{color:var(--brand)}
+.doctor-copy a.source-link{display:block;margin-bottom:12px}
+.copy-panel .btn,.reading .btn{white-space:normal}
+.simple-hero h1{text-wrap:balance}
+@media(max-width:680px){.simple-hero h1{font-size:clamp(1.95rem,8vw,3.4rem)}.hero-copy h1{hyphens:auto}.copy-panel .faq-list .answer p{padding:0}.copy-panel details details{margin-left:.5em}}
+/* Leave room for the diagonal close glyph when a disclosure is open. */
+.copy-panel summary{padding-right:9px}
