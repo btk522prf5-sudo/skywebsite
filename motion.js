@@ -43,7 +43,7 @@ function welcome(wide){
   entrance(find('.care-topics'),94).from('.care-topics a',{...rise,y:12,stagger:.055})
   // In the reference the portrait is still pulling back after scrolling stops.
   entrance(find('.care-portrait'),wide?66:84).from('.care-portrait img',{
-    scale:1.52,transformOrigin:'42% 41%',duration:1.12,ease:'power2.inOut'
+    scale:1.52,transformOrigin:'48% 10%',duration:1.12,ease:'power2.inOut'
   })
   for(const block of all('.care-opening,.care-invitation,#assessments .chapter-copy,.closing')){
     lines(block,entrance(find('h2',block),block.matches('.care-opening')?72:79))
