@@ -46,3 +46,23 @@ The 72 source bodies in clinic-copy.json come from the public page, product and 
 Run `npm run build`, `node qa/copy.mjs --report`, and `npm test`. The copy check validates distinct text blocks within each source against the corresponding rendered HTML body, including disclosures. It normalises whitespace and star icons. It excludes repeated navigation, footer links, search and sorting controls, empty placeholders, countdown timers, form fields and transaction controls. For an additional Chromium pass with disclosures expanded use `node qa/readability.mjs`.
 
 The preview keeps live transactions, screening registration and food test payment on WordPress. The food FAQ contains two unresolved [X] entries. The original Cardiberry, ECOSENNA, NATTOGUTT and SOMAPLUS listings have past expiry dates. Check these, stock, medical claims and testimonials with the clinic before production. Historical event offers appear only in the 2024 archive.
+
+## Golden-hour hero
+
+The 14-second wind and lighting cycle starts in blue daylight. A drifting veil parts automatically, the sun sinks behind the skyline, and the clouds return to daylight. Scrolling sets the minimum reveal and continues into the original white page transition. Pause stops the light and wind together. Reduced motion opens on the still daytime skyline.
+
+The live renderer reads sky.glsl. The non-WebGL video uses the same shader with a clear view of the city. The browser controls the opening veil separately, synced to the video clock. Keep the opening times in sky.glsl and sky.js aligned if retiming the scene.
+
+To regenerate the silent videos, install FFmpeg with libx264 and libvpx, ModernGL, Pillow and NumPy. Run these commands from the project root on a machine with OpenGL 3.3 and EGL on Linux. The website itself needs only the usual Node build.
+
+```sh
+for size in wide mobile; do
+  python tools/render-sky.py "$size" --fallback --out assets/sky
+  python tools/render-sky.py "$size" --out renders
+done
+python qa/check-sky.py assets/sky/*.mp4 assets/sky/*.webm renders/*.mp4 renders/*.webm
+npm run build
+node qa/golden.mjs
+```
+
+The second render is a standalone background video with the opening cloud movement included. It is separate from the deployable assets. The Chromium check exercises WebGL, fallback video, automatic reveal, pause, resume, looping and scroll on phone and desktop.

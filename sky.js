@@ -7,11 +7,15 @@ gsap.registerPlugin(ScrollTrigger)
 const asset=path=>'/assets/sky/'+path
 const $=q=>document.querySelector(q)
 const canvas=$('canvas'), scene=$('.scene'), video=$('video'), pause=$('.pause')
+const loopSeconds=14
+const explore=$('.explore')
+const cue=$('.explore span')
+const hero=$('.sky-view')
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 const uniforms={phase:{value:.25},aspect:{value:1},reveal:{value:reduced.matches?1:0},travel:{value:0},pan:{value:new T.Vector2()}}
 let paused=reduced.matches, visible=true, draw, fallback=false, dirty=true
 function sync(){
-  scene.style.setProperty('--wind',paused?'paused':'running')
+  scene.style.setProperty('--wind',paused||!visible?'paused':'running')
   pause.classList.toggle('play',paused)
   pause.setAttribute('aria-label',paused?'Play animation':'Pause animation')
   if(fallback){
@@ -40,12 +44,48 @@ function resize(){
   }
   dirty=true
 }
+// Match the opening in sky.glsl to the media clock, including when paused or seeking.
+function openness(){
+  const cycle=fallback?video.currentTime/loopSeconds:(uniforms.phase.value+.75)%1
+  const rise=T.MathUtils.smoothstep(cycle,.055,.40)
+  const settle=1-T.MathUtils.smoothstep(cycle,.76,1)
+  return 1-(1-uniforms.reveal.value)*(1-rise*settle)
+}
+let lastReveal=-1
+function syncReveal(){
+  const r=openness()
+  if(r===lastReveal)return
+  lastReveal=r
+  setCue(r>=.985)
+  hero.style.setProperty('--contrast',1-r)
+  if(fallback){
+    scene.style.setProperty('--drop', (r*12)+'%')
+    scene.style.setProperty('--veil',Math.pow(1-r,1.35))
+  }
+}
 function useVideo(){
+  if(fallback)return
   fallback=true
   draw=null
   canvas.hidden=true
   scene.classList.add("fallback")
+  lastReveal=-1
   resize()
+  syncReveal()
+  video.addEventListener('seeked',syncReveal)
+  if(video.requestVideoFrameCallback){
+    const onFrame=()=>{
+      syncReveal()
+      video.requestVideoFrameCallback(onFrame)
+    }
+    video.requestVideoFrameCallback(onFrame)
+  }else{
+    const onFrame=()=>{
+      syncReveal()
+      if(!video.paused)requestAnimationFrame(onFrame)
+    }
+    video.addEventListener('playing',onFrame)
+  }
 }
 canvas.addEventListener('webglcontextlost',useVideo)
 async function setup(){
@@ -77,6 +117,7 @@ async function setup(){
       renderer.setSize(Math.round(w*ratio),Math.round(h*ratio),false)
       dirty=false
     }
+    syncReveal()
     renderer.render(world,camera)
   }
   draw()
@@ -87,7 +128,7 @@ async function setup(){
     if(draw && dt>=30){
       last=now
       if(visible&&(!paused||dirty)){
-        if(!paused)uniforms.phase.value=(uniforms.phase.value+Math.min(dt,80)/14000)%1
+        if(!paused)uniforms.phase.value=(uniforms.phase.value+Math.min(dt,180)/(loopSeconds*1000))%1
         slow=dt>65?slow+1:Math.max(0,slow-1)
         if(slow>10 && pixelRatio>.72){
           pixelRatio*=.78
@@ -107,15 +148,12 @@ setup().catch(e=>{console.warn(e);useVideo()})
 $('.sky-view').addEventListener('pointermove',e=>{
   if(!paused&&e.pointerType==='mouse')gsap.to(uniforms.pan.value,{x:e.clientX/innerWidth*2-1,y:e.clientY/innerHeight*2-1,duration:1.7,overwrite:true})
 })
-const explore=$('.explore')
-const cue=$('.explore span')
-const hero=$('.sky-view')
 function setCue(ready){
   const label=ready?'Scroll to explore':'Scroll to reveal'
   if(cue.textContent!==label)cue.textContent=label
 }
 explore.addEventListener('click',event=>{
-  if(!reduced.matches && uniforms.reveal.value<.985){
+  if(!reduced.matches && openness()<.985){
     event.preventDefault()
     const flight=$('.flight')
     window.scrollTo({top:flight.getBoundingClientRect().top+scrollY+$('.sky-view').offsetHeight*1.03,behavior:'smooth'})
@@ -124,11 +162,7 @@ explore.addEventListener('click',event=>{
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
  const tl=gsap.timeline({scrollTrigger:{trigger:'.flight',start:'top top',end:'bottom bottom',scrub:.42},defaults:{ease:'none'}})
  const update=()=>{
-   const r=uniforms.reveal.value
-   setCue(r>=.985)
-   hero.style.setProperty('--contrast',1-r)
-   scene.style.setProperty('--drop', (r*12)+'%')
-   scene.style.setProperty('--veil',Math.pow(1-r,1.35))
+   syncReveal()
    scene.style.opacity=fallback?1-uniforms.travel.value:1
    if(paused&&draw)draw()
  }
