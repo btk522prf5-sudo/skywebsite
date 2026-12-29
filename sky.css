@@ -344,3 +344,6 @@ html:has(.care-detail[open]){overflow:hidden}
  .procedure{padding-right:30%}
  .procedure .btn-primary{padding-inline:10px}
 }
+
+/* Inline fragments retain the natural line breaks and the heading's semantics. */
+.sky-care .motion-word,.care-journey .motion-word{display:inline-block;color:inherit;font:inherit;letter-spacing:inherit}

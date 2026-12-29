@@ -1,0 +1,47 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {execFile} from 'node:child_process'
+const server=execFile('python',['-m','http.server','8061','--bind','127.0.0.1','-d','public'])
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--disable-webgl']})
+try{
+  for(const [width,height] of [[1280,864],[390,844]]){
+    const page=await browser.newPage({viewport:{width,height}})
+    const errors=[]
+    page.on('pageerror',e=>errors.push(e.message))
+    await page.goto('http://127.0.0.1:8061/#motion')
+    const step=ms=>page.waitForTimeout(ms)
+    const y=()=>page.evaluate(()=>scrollY)
+    const scrollToBlock=sel=>page.locator(sel).evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}))
+    const hand=()=>page.locator('.offering').evaluate(el=>el.getBoundingClientRect().left)
+    await page.waitForFunction(()=>scrollY>100)
+    const first=await y()
+    await step(2550)
+    assert(await y()>first+100,'The optional walkthrough advances')
+    await page.keyboard.press('Escape')
+    await step(100)
+    const stopped=await y()
+    await step(900)
+    assert.equal(await y(),stopped,'User input stops playback')
+    const offscreen=await hand()
+    await scrollToBlock('.passing-stage')
+    await page.waitForFunction(x=>document.querySelector('.offering').getBoundingClientRect().left<x-1,offscreen,{timeout:4000})
+    const moving=await hand()
+    await step(1300)
+    const settled=await hand()
+    assert(offscreen>moving&&moving>settled,'Hand positions '+[offscreen,moving,settled])
+    await scrollToBlock('.care-panel')
+    await step(400)
+    assert(Math.abs(await hand()-offscreen)<2,'Scene rearms for replay')
+    await scrollToBlock('.passing-stage')
+    await step(1800)
+    assert(Math.abs(await hand()-settled)<2,'Scene replay finishes '+[await hand(),settled])
+    await page.emulateMedia({reducedMotion:'reduce'})
+    await page.locator('.motion-word').first().waitFor({state:'detached',timeout:4000})
+    await step(350)
+    assert.equal(await page.locator('.motion-word').count(),0)
+    assert(await page.locator('.test-choice').first().evaluate(el=>getComputedStyle(el).opacity==='1'))
+    assert.deepEqual(errors,[])
+    await page.close()
+    console.log('Preview, cancel, replay and reduced motion passed at',width)
+  }
+}finally{server.kill();await browser.close()}

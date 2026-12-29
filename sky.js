@@ -1,3 +1,4 @@
+import {animateBody,previewMotion} from "./motion.js"
 import * as T from 'three'
 import {gsap} from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
@@ -170,43 +171,5 @@ document.querySelectorAll('[data-detail]').forEach(link=>{
  detail.addEventListener('click',e=>{if(e.target.closest('[data-book]'))detail.close()},true)
 })
 
-// The page scrolls natively. Only the photo and the phone track scroll distance.
-gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
- const once=(trigger,start='top 88%')=>({trigger,start,once:true})
- const lift={opacity:0,y:20,duration:.58,ease:'power3.out',clearProps:'opacity,transform'}
- const sharpen={...lift,filter:'blur(8px)',duration:.54,clearProps:'opacity,transform,filter'}
- const groups=document.querySelectorAll('.care-opening,.care-invitation,.chapter-copy')
- for(const block of groups){
-   const title=block.querySelector('h2')
-   const tl=gsap.timeline({scrollTrigger:once(title,'top 85%')})
-   tl.from(title.children,{...sharpen,stagger:.245})
-   if(title.nextElementSibling)tl.from(title.nextElementSibling,lift,.4)
-   const links=block.querySelector('.actions')
-   if(links)tl.from(links,lift,.52)
- }
- gsap.from('.care-topics a',{...lift,y:10,stagger:.045,scrollTrigger:once('.care-topics')})
- gsap.from('.care-portrait img',{
-   scale:1.37,transformOrigin:'45% 40%',ease:'power2.out',
-   scrollTrigger:{trigger:'.care-portrait',start:'top 96%',end:'top 22%',scrub:.38}
- })
- document.querySelectorAll('.care-card').forEach((card,i)=>{
-   gsap.from(card,{...lift,y:34,delay:i*.07,scrollTrigger:once(card,'top 94%')})
- })
- gsap.from('.handset',{yPercent:10,ease:'power2.out',
-  scrollTrigger:{trigger:'.phone-scene',start:'top 95%',end:'top 27%',scrub:.35}})
- const wide=matchMedia('(min-width:851px)').matches
- if(wide){
-   gsap.from(['.test-choice:nth-child(2)','.test-choice:first-child','.test-choice:nth-child(3)'].map($),{
-     ...lift,y:34,stagger:.14,scrollTrigger:once('.phone-stage','top 46%')
-   })
- }else{
-   document.querySelectorAll('.test-choice').forEach(el=>gsap.from(el,{...lift,scrollTrigger:once(el)}))
- }
- document.querySelectorAll('.clinic-block').forEach(block=>{
-   gsap.from(block.children,{...lift,stagger:.09,scrollTrigger:once(block,'top 83%')})
- })
- const pass=gsap.timeline({scrollTrigger:once('.passing-stage','top 68%'),defaults:{
-   duration:.96,ease:'power3.out',opacity:0,clearProps:'opacity,transform'
- }})
- pass.from('.offering',{xPercent:52},0).from('.receiving',{xPercent:-52},0)
-})
+animateBody()
+if(location.hash==='#motion')previewMotion()
