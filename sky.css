@@ -124,8 +124,11 @@ body[data-layout="home"].on-sky .site-header{background:transparent;border-color
  display:grid;
  grid-template-columns:38.5% 1fr;
 }
-.care-portrait{position:relative;overflow:hidden;border-radius:16px;background:#c4e0f6;aspect-ratio:4/5;width:100%;min-height:100%}
-.care-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 10%}
+.care-portrait{display:grid;grid-template-columns:1fr 1fr;gap:3px;overflow:hidden;border-radius:16px;aspect-ratio:1;width:100%;min-height:100%}
+.care-portrait figure{position:relative;overflow:hidden;margin:0;background:#c4e0f6}
+.care-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 10%}
+.care-portrait figure:first-child img{height:130%;object-position:40% 0}
+.care-portrait figcaption{position:absolute;inset:auto 0 0;padding:3.5em 4px 1.3em;color:white;background:linear-gradient(transparent,rgba(9,33,51,.83));font-size:clamp(12px,1.1vw,17px);font-weight:600;letter-spacing:-.02em}
 .care-content{padding:0 clamp(14px,3.5vw,54px);display:flex;flex-direction:column;gap:clamp(32px,3.8vw,60px)}
 .care-opening{margin:auto;padding-top:clamp(32px,4vw,62px)}
 .sky-care h2{

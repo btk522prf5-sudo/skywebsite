@@ -63,7 +63,7 @@ const clinicalHero=`<div class="flight" id="home">
 <section class="sky-care" id="approach" aria-labelledby="care-title">
 <nav class="care-topics" aria-label="Explore health topics">${specialties.map(([slug,name,icon])=>`<a href="/${slug}">${careIcon(icon)}${name}</a>`).join('')}</nav>
 <div class="care-panel">
- <div class="care-portrait">${img(doctors[0].image,doctors[0].alt)}</div>
+ <div class="care-portrait">${doctors.map(d=>`<figure>${img(d.image,d.alt)}<figcaption>${esc(d.name)}</figcaption></figure>`).join('')}</div>
  <div class="care-content">
   <div class="care-opening">
    <p class="care-label">Your Wellness Doctor</p>

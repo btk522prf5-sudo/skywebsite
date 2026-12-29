@@ -31,10 +31,12 @@ try{
  if(width<850)await p.locator('.care-options').evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}))
  else await panel.evaluate(el=>el.scrollIntoView({behavior:'instant',block:'start'}))
  await p.waitForFunction(()=>[...document.querySelectorAll('.care-card, #care-title span')].every(el=>getComputedStyle(el).opacity==='1'))
- const portrait=p.locator('.care-portrait img')
- await portrait.evaluate(img=>img.decode())
- assert.equal(await portrait.getAttribute('src'),'/assets/roland.webp')
- assert.equal(await portrait.getAttribute('alt'),'Dr Roland Victor')
+ const portraits=p.locator('.care-portrait img')
+ const photos=await portraits.evaluateAll(images=>Promise.all(images.map(async image=>{
+  await image.decode()
+  return [image.getAttribute('src'),image.alt]
+ })))
+ assert.deepEqual(photos,[['/assets/roland.webp','Dr Roland Victor'],['/assets/shashi.webp','Dr Shashi Kumar']])
  if(width<850)await p.screenshot({path:'/tmp/panel-'+width+'.png'})
  else await panel.screenshot({path:'/tmp/panel-'+width+'.png'})
  const links=await p.locator('.care-card').evaluateAll(els=>els.map(a=>a.pathname))
